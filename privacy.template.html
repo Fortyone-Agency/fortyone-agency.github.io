@@ -287,6 +287,21 @@
         max-width: 20ch;
       }
 
+      /* Japanese has no spaces, so browsers break it mid-word by default.
+         Headings break only at punctuation, spaces and explicit <wbr />. */
+      h1,
+      h2,
+      h3,
+      .case-metric {
+        word-break: keep-all;
+        overflow-wrap: break-word;
+      }
+
+      /* Scales down on phones so the first line of the headline stays whole. */
+      .hero-copy h1:lang(ja) {
+        font-size: clamp(1.75rem, 8.8vw, 4.5rem);
+      }
+
       .hero-copy p,
       .section-intro p,
       .card p,

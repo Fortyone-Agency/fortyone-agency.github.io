@@ -291,6 +291,21 @@
         max-width: 20ch;
       }
 
+      /* Japanese has no spaces, so browsers break it mid-word by default.
+         Headings break only at punctuation, spaces and explicit <wbr />. */
+      h1,
+      h2,
+      h3,
+      .case-metric {
+        word-break: keep-all;
+        overflow-wrap: break-word;
+      }
+
+      /* Scales down on phones so the first line of the headline stays whole. */
+      .hero-copy h1:lang(ja) {
+        font-size: clamp(1.75rem, 8.8vw, 4.5rem);
+      }
+
       .hero-copy p,
       .section-intro p,
       .card p,
@@ -892,6 +907,9 @@
                   rel="noopener noreferrer"
                   >Contact Us</a
                 >
+                <a class="button button-secondary" href="#cases"
+                  >See our work</a
+                >
               </div>
             </div>
           </div>
@@ -1061,6 +1079,7 @@
                   style="color: var(--accent-warm)"
                 >Contact</div>
                 <h2>Let's talk.</h2>
+                <p>A security review holding up a deal, a penetration test, an engineering team that needs to scale — you don't need a defined brief. We'll listen, then set out how we can help.</p>
               </div>
               <div class="cta-actions">
                 <a

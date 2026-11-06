@@ -287,6 +287,21 @@
         max-width: 20ch;
       }
 
+      /* Japanese has no spaces, so browsers break it mid-word by default.
+         Headings break only at punctuation, spaces and explicit <wbr />. */
+      h1,
+      h2,
+      h3,
+      .case-metric {
+        word-break: keep-all;
+        overflow-wrap: break-word;
+      }
+
+      /* Scales down on phones so the first line of the headline stays whole. */
+      .hero-copy h1:lang(ja) {
+        font-size: clamp(1.75rem, 8.8vw, 4.5rem);
+      }
+
       .hero-copy p,
       .section-intro p,
       .card p,
@@ -889,7 +904,7 @@
         <section class="hero">
           <div class="container">
             <div class="hero-copy">
-              <h1 data-i18n="heroTitle">安全なプロダクトと、強い開発組織を。</h1>
+              <h1 data-i18n="heroTitle">安全な<wbr />プロダクトと、<br />強い開発組織を。</h1>
               <p class="lead" data-i18n="heroLead">
                 コンプライアンス対応やペネトレーションテストから、技術戦略、開発組織づくり、実装まで。国内大手テック企業で開発組織を率いてきた経験をもとに、一貫して支援します。
               </p>
@@ -901,6 +916,9 @@
                   rel="noopener noreferrer"
                   data-i18n="heroPrimaryCta"
                   >お問い合わせ</a
+                >
+                <a class="button button-secondary" href="#cases" data-i18n="heroSecondaryCta"
+                  >実績を見る</a
                 >
               </div>
             </div>
@@ -940,21 +958,21 @@
             <div class="section-head">
               <div class="section-intro">
                 <div class="section-kicker" data-i18n="servicesKicker">支援内容</div>
-                <h2 data-i18n="servicesTitle">セキュリティ・技術・組織・AI活用の4つの軸で、開発を前に進めます。</h2>
+                <h2 data-i18n="servicesTitle">セキュリティ・<wbr />技術・<wbr />組織・<wbr />AI活用の<wbr />4つの軸で、<wbr />開発を<wbr />前に進めます。</h2>
               </div>
             </div>
 
             <div class="service-list">
               <article class="service-row">
                 <div class="service-index" aria-hidden="true">01</div>
-                <h3 data-i18n="serviceOneTitle">セキュリティ・認証対応</h3>
+                <h3 data-i18n="serviceOneTitle">セキュリティ・<wbr />認証対応</h3>
                 <p data-i18n="serviceOneBody">
                   コンプライアンス対応、ペネトレーションテストの実施と脆弱性対応、取引先のセキュリティチェックシートへの回答まで。商談や取引を止めないセキュリティ体制を整えます。
                 </p>
               </article>
               <article class="service-row">
                 <div class="service-index" aria-hidden="true">02</div>
-                <h3 data-i18n="serviceTwoTitle">技術戦略・アーキテクチャ</h3>
+                <h3 data-i18n="serviceTwoTitle">技術戦略・<wbr />アーキテクチャ</h3>
                 <p data-i18n="serviceTwoBody">
                   技術選定、システム設計、レガシー刷新の方針を整理し、意思決定を支えます。
                 </p>
@@ -982,7 +1000,7 @@
             <div class="section-head">
               <div class="section-intro">
                 <div class="section-kicker" data-i18n="casesKicker">実績</div>
-                <h2 data-i18n="casesTitle">業界を問わない実績。</h2>
+                <h2 data-i18n="casesTitle">業界を問わない<wbr />実績。</h2>
               </div>
             </div>
 
@@ -1037,7 +1055,7 @@
                 </p>
               </article>
               <article class="case">
-                <div class="case-metric" data-i18n="caseFiveMetric">AIエージェント</div>
+                <div class="case-metric" data-i18n="caseFiveMetric">AI<wbr />エージェント</div>
                 <div class="case-metric-label" data-i18n="caseFiveMetricLabel">
                   資料をインタラクティブな動画に
                 </div>
@@ -1049,7 +1067,7 @@
                 </p>
               </article>
               <article class="case">
-                <div class="case-metric" data-i18n="caseSixMetric">クロスプラットフォーム</div>
+                <div class="case-metric" data-i18n="caseSixMetric">React Native</div>
                 <div class="case-metric-label" data-i18n="caseSixMetricLabel">
                   ショッピングアプリの設計・開発
                 </div>
@@ -1069,7 +1087,7 @@
             <div class="section-head">
               <div class="section-intro">
                 <div class="section-kicker" data-i18n="companyKicker">会社情報</div>
-                <h2 data-i18n="companyTitle">Fortyone Agencyについて</h2>
+                <h2 data-i18n="companyTitle">Fortyone Agencyとは</h2>
               </div>
             </div>
 
@@ -1128,7 +1146,10 @@
                 >
                   お問い合わせ
                 </div>
-                <h2 data-i18n="contactTitle">まずはご相談ください。</h2>
+                <h2 data-i18n="contactTitle">まずは<wbr />ご相談ください。</h2>
+                <p data-i18n="contactBody">
+                  セキュリティチェックへの対応、ペネトレーションテスト、開発組織の課題など、テーマが固まっていない段階でも構いません。お話を伺い、支援できる内容を整理してご提案します。
+                </p>
               </div>
               <div class="cta-actions">
                 <a
@@ -1194,13 +1215,14 @@
           navCases: "実績",
           navCompany: "会社情報",
           navContact: "お問い合わせ",
-          heroTitle: "安全なプロダクトと、強い開発組織を。",
+          heroTitle: "安全な<wbr />プロダクトと、<br />強い開発組織を。",
           heroLead:
             "コンプライアンス対応やペネトレーションテストから、技術戦略、開発組織づくり、実装まで。国内大手テック企業で開発組織を率いてきた経験をもとに、一貫して支援します。",
           heroPrimaryCta: "お問い合わせ",
+          heroSecondaryCta: "実績を見る",
           clientsLabel: "在籍・支援した企業",
           casesKicker: "実績",
-          casesTitle: "業界を問わない実績。",
+          casesTitle: "業界を問わない<wbr />実績。",
           caseOneMetric: "480万+",
           caseOneMetricLabel: "月間アクティブユーザー",
           caseOneMeta: "大手フリマアプリ ・ Web / モバイル",
@@ -1221,12 +1243,12 @@
           caseFourMeta: "スタートアップ ・ 技術顧問",
           caseFourBody:
             "創業期の国内スタートアップに対し、アーキテクチャ設計、採用、開発体制づくりを支援しています。",
-          caseFiveMetric: "AIエージェント",
+          caseFiveMetric: "AI<wbr />エージェント",
           caseFiveMetricLabel: "資料をインタラクティブな動画に",
           caseFiveMeta: "SaaS ・ AIコンテンツ基盤",
           caseFiveBody:
             "営業・研修資料から、視聴者がその場で質問できる動画エージェントを生成するAI基盤の開発を継続的に支援しています。",
-          caseSixMetric: "クロスプラットフォーム",
+          caseSixMetric: "React Native",
           caseSixMetricLabel: "ショッピングアプリの設計・開発",
           caseSixMeta: "比較レビュー ・ モバイルコマース",
           caseSixBody:
@@ -1241,11 +1263,11 @@
           profileAddress:
             "〒150-0043<br />東京都渋谷区道玄坂1丁目10番8号 渋谷道玄坂東急ビル2F−C",
           servicesKicker: "支援内容",
-          servicesTitle: "セキュリティ・技術・組織・AI活用の4つの軸で、開発を前に進めます。",
-          serviceOneTitle: "セキュリティ・認証対応",
+          servicesTitle: "セキュリティ・<wbr />技術・<wbr />組織・<wbr />AI活用の<wbr />4つの軸で、<wbr />開発を<wbr />前に進めます。",
+          serviceOneTitle: "セキュリティ・<wbr />認証対応",
           serviceOneBody:
             "コンプライアンス対応、ペネトレーションテストの実施と脆弱性対応、取引先のセキュリティチェックシートへの回答まで。商談や取引を止めないセキュリティ体制を整えます。",
-          serviceTwoTitle: "技術戦略・アーキテクチャ",
+          serviceTwoTitle: "技術戦略・<wbr />アーキテクチャ",
           serviceTwoBody:
             "技術選定、システム設計、レガシー刷新の方針を整理し、意思決定を支えます。",
           serviceThreeTitle: "開発組織づくり",
@@ -1255,7 +1277,7 @@
           serviceFourBody:
             "開発現場へのAIツールの導入と、LLMを活用した機能の設計・実装。評価と運用の仕組みまで整えます。",
           companyKicker: "会社情報",
-          companyTitle: "Fortyone Agencyについて",
+          companyTitle: "Fortyone Agencyとは",
           companyOneTitle: "25年以上の開発経験",
           companyOneBody:
             "国内大手テック企業やモビリティ企業で、エンジニアリング責任者として開発組織を率いてきました。コンプライアンス対応や、複数のペネトレーションテストも主導しています。",
@@ -1266,7 +1288,9 @@
           companyThreeBody:
             "国内スタートアップの技術顧問として、開発組織づくりの知見を継続的に共有しています。",
           contactKicker: "お問い合わせ",
-          contactTitle: "まずはご相談ください。",
+          contactTitle: "まずは<wbr />ご相談ください。",
+          contactBody:
+            "セキュリティチェックへの対応、ペネトレーションテスト、開発組織の課題など、テーマが固まっていない段階でも構いません。お話を伺い、支援できる内容を整理してご提案します。",
           contactCta: "お問い合わせ",
           footerAddress:
             "〒150-0043<br />東京都渋谷区道玄坂1丁目10番8号<br />渋谷道玄坂東急ビル2F−C",
@@ -1290,6 +1314,7 @@
           heroLead:
             "From compliance certification and penetration testing to technical strategy, team building, and delivery — backed by experience leading engineering organisations at some of Japan's largest tech companies.",
           heroPrimaryCta: "Contact Us",
+          heroSecondaryCta: "See our work",
           clientsLabel: "Where we've worked and advised",
           casesKicker: "Our Work",
           casesTitle: "Results across industries.",
@@ -1359,6 +1384,8 @@
             "We advise Japanese technology startups, sharing what we have learned about building engineering teams.",
           contactKicker: "Contact",
           contactTitle: "Let's talk.",
+          contactBody:
+            "A security review holding up a deal, a penetration test, an engineering team that needs to scale — you don't need a defined brief. We'll listen, then set out how we can help.",
           contactCta: "Contact Us",
           footerAddress:
             "Shibuya Dogenzaka Tokyu Building 2F-C<br />Dogenzaka 1-10-8<br />Shibuya-ku, Tokyo 150-0043<br />Japan",

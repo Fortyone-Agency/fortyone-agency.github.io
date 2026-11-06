@@ -291,6 +291,21 @@
         max-width: 20ch;
       }
 
+      /* Japanese has no spaces, so browsers break it mid-word by default.
+         Headings break only at punctuation, spaces and explicit <wbr />. */
+      h1,
+      h2,
+      h3,
+      .case-metric {
+        word-break: keep-all;
+        overflow-wrap: break-word;
+      }
+
+      /* Scales down on phones so the first line of the headline stays whole. */
+      .hero-copy h1:lang(ja) {
+        font-size: clamp(1.75rem, 8.8vw, 4.5rem);
+      }
+
       .hero-copy p,
       .section-intro p,
       .card p,
@@ -882,7 +897,7 @@
         <section class="hero">
           <div class="container">
             <div class="hero-copy">
-              <h1>安全なプロダクトと、強い開発組織を。</h1>
+              <h1>安全な<wbr />プロダクトと、<br />強い開発組織を。</h1>
               <p class="lead">コンプライアンス対応やペネトレーションテストから、技術戦略、開発組織づくり、実装まで。国内大手テック企業で開発組織を率いてきた経験をもとに、一貫して支援します。</p>
               <div class="hero-actions">
                 <a
@@ -891,6 +906,9 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   >お問い合わせ</a
+                >
+                <a class="button button-secondary" href="#cases"
+                  >実績を見る</a
                 >
               </div>
             </div>
@@ -928,19 +946,19 @@
             <div class="section-head">
               <div class="section-intro">
                 <div class="section-kicker">支援内容</div>
-                <h2>セキュリティ・技術・組織・AI活用の4つの軸で、開発を前に進めます。</h2>
+                <h2>セキュリティ・<wbr />技術・<wbr />組織・<wbr />AI活用の<wbr />4つの軸で、<wbr />開発を<wbr />前に進めます。</h2>
               </div>
             </div>
 
             <div class="service-list">
               <article class="service-row">
                 <div class="service-index" aria-hidden="true">01</div>
-                <h3>セキュリティ・認証対応</h3>
+                <h3>セキュリティ・<wbr />認証対応</h3>
                 <p>コンプライアンス対応、ペネトレーションテストの実施と脆弱性対応、取引先のセキュリティチェックシートへの回答まで。商談や取引を止めないセキュリティ体制を整えます。</p>
               </article>
               <article class="service-row">
                 <div class="service-index" aria-hidden="true">02</div>
-                <h3>技術戦略・アーキテクチャ</h3>
+                <h3>技術戦略・<wbr />アーキテクチャ</h3>
                 <p>技術選定、システム設計、レガシー刷新の方針を整理し、意思決定を支えます。</p>
               </article>
               <article class="service-row">
@@ -962,7 +980,7 @@
             <div class="section-head">
               <div class="section-intro">
                 <div class="section-kicker">実績</div>
-                <h2>業界を問わない実績。</h2>
+                <h2>業界を問わない<wbr />実績。</h2>
               </div>
             </div>
 
@@ -992,13 +1010,13 @@
                 <p>創業期の国内スタートアップに対し、アーキテクチャ設計、採用、開発体制づくりを支援しています。</p>
               </article>
               <article class="case">
-                <div class="case-metric">AIエージェント</div>
+                <div class="case-metric">AI<wbr />エージェント</div>
                 <div class="case-metric-label">資料をインタラクティブな動画に</div>
                 <div class="case-meta">SaaS ・ AIコンテンツ基盤</div>
                 <p>営業・研修資料から、視聴者がその場で質問できる動画エージェントを生成するAI基盤の開発を継続的に支援しています。</p>
               </article>
               <article class="case">
-                <div class="case-metric">クロスプラットフォーム</div>
+                <div class="case-metric">React Native</div>
                 <div class="case-metric-label">ショッピングアプリの設計・開発</div>
                 <div class="case-meta">比較レビュー ・ モバイルコマース</div>
                 <p>比較レビューサービス向けのReact Native製ECアプリについて、設計から開発までをリードし、リリースまで導きました。</p>
@@ -1012,7 +1030,7 @@
             <div class="section-head">
               <div class="section-intro">
                 <div class="section-kicker">会社情報</div>
-                <h2>Fortyone Agencyについて</h2>
+                <h2>Fortyone Agencyとは</h2>
               </div>
             </div>
 
@@ -1060,7 +1078,8 @@
                   class="section-kicker"
                   style="color: var(--accent-warm)"
                 >お問い合わせ</div>
-                <h2>まずはご相談ください。</h2>
+                <h2>まずは<wbr />ご相談ください。</h2>
+                <p>セキュリティチェックへの対応、ペネトレーションテスト、開発組織の課題など、テーマが固まっていない段階でも構いません。お話を伺い、支援できる内容を整理してご提案します。</p>
               </div>
               <div class="cta-actions">
                 <a
