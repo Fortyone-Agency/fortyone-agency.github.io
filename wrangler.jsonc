@@ -1,0 +1,8 @@
+{
+  // Static site: Cloudflare serves dist/ with no Worker script.
+  "name": "fortyone-agency",
+  "compatibility_date": "2026-11-14",
+  "assets": {
+    "directory": "./dist"
+  }
+}

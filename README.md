@@ -4,8 +4,8 @@ Static bilingual site for Fortyone Agency LLC.
 
 ## Editing content
 
-**Edit `template.html`, never `index.html` or `en/index.html`** — those two are
-generated and any manual change to them is overwritten on the next build.
+**Edit `template.html` and `privacy.template.html`.** The pages in `dist/` are
+generated, ignored by Git, and overwritten on every build.
 
 `template.html` holds the Japanese copy inline (so it is readable on its own)
 plus a `translations` object near the bottom with both locales. To change copy:
@@ -19,14 +19,21 @@ plus a `translations` object near the bottom with both locales. To change copy:
 node build.js
 ```
 
-That regenerates:
+That clears `dist/`, copies the static files listed in `STATIC` in `build.js`,
+and generates:
 
-| Output                  | Locale   | Canonical URL                                |
-| ----------------------- | -------- | -------------------------------------------- |
-| `index.html`            | Japanese | `https://www.fortyoneagency.com/`            |
-| `en/index.html`         | English  | `https://www.fortyoneagency.com/en/`         |
-| `privacy/index.html`    | Japanese | `https://www.fortyoneagency.com/privacy/`    |
-| `en/privacy/index.html` | English  | `https://www.fortyoneagency.com/en/privacy/` |
+| Output                       | Locale   | Canonical URL                                |
+| ---------------------------- | -------- | -------------------------------------------- |
+| `dist/index.html`            | Japanese | `https://www.fortyoneagency.com/`            |
+| `dist/en/index.html`         | English  | `https://www.fortyoneagency.com/en/`         |
+| `dist/privacy/index.html`    | Japanese | `https://www.fortyoneagency.com/privacy/`    |
+| `dist/en/privacy/index.html` | English  | `https://www.fortyoneagency.com/en/privacy/` |
+
+To preview locally the way Cloudflare serves it:
+
+```sh
+node build.js && npx wrangler dev
+```
 
 ## Pages
 
@@ -39,7 +46,8 @@ its own dictionary.
 `<style>` block into `privacy.template.html` too — they are kept in sync by
 hand.
 
-Adding `sitemap.xml` entries for new pages is also manual.
+Adding `sitemap.xml` entries for new pages is also manual. A new root-level
+asset must be added to `STATIC` in `build.js`, or it won't be deployed.
 
 ## Placeholders
 
@@ -65,6 +73,21 @@ For each locale it substitutes every `[data-i18n]` value, rewrites the
 `data-i18n-attr` / `data-i18n-key` attributes, swaps the language switcher for
 plain links between the two pages, strips the runtime i18n script, and fixes
 relative asset paths for `/en/`.
+
+## Deployment
+
+The site deploys as a Cloudflare Worker with static assets, connected to this
+repository through Workers Builds. `wrangler.jsonc` names the Worker and serves
+`dist/` with no Worker script. Set the Worker's build to:
+
+- Build command: `node build.js`
+- Deploy command: `npx wrangler deploy`
+
+The Worker's name in Cloudflare must match `name` in `wrangler.jsonc`. The
+build reads the Node.js version from `.node-version`. The custom domains
+(`www.fortyoneagency.com`, and `fortyoneagency.com` redirecting to it) and DNS
+are configured in Cloudflare. Every push to `main` rebuilds, which also
+refreshes the `{{year}}` stamp.
 
 ## Other files
 

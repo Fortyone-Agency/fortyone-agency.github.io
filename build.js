@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Generates the bilingual site from a single source template.
+ * Generates the bilingual site into dist/ from the source templates.
  *
- *   template.html  ->  index.html      (Japanese, canonical /)
- *                  ->  en/index.html   (English,  canonical /en/)
+ *   template.html  ->  dist/index.html      (Japanese, canonical /)
+ *                  ->  dist/en/index.html   (English,  canonical /en/)
  *
  * The template carries the Japanese copy inline plus a `translations`
  * object. For each locale we swap every [data-i18n] node's text, set the
@@ -18,6 +18,19 @@ const path = require("path");
 
 const ORIGIN = "https://www.fortyoneagency.com";
 const ROOT = __dirname;
+const OUT = path.join(ROOT, "dist");
+
+/** Files and folders copied into dist/ unchanged. */
+const STATIC = [
+  "apple-touch-icon.png",
+  "favicon-16x16.png",
+  "favicon-32x32.png",
+  "favicon.ico",
+  "logo.svg",
+  "logos",
+  "robots.txt",
+  "sitemap.xml",
+];
 
 /**
  * Each page is one template rendered once per locale. `dir` is the path
@@ -40,7 +53,7 @@ function target(page, locale) {
   const depth = rel.split("/").filter(Boolean).length;
   const pageDepth = page.dir.split("/").filter(Boolean).length;
   return {
-    out: path.join(ROOT, rel, "index.html"),
+    out: path.join(OUT, rel, "index.html"),
     href: `${ORIGIN}/${rel}`,
     prefix: "../".repeat(depth),
     // Home in this locale, relative to the current page.
@@ -192,6 +205,12 @@ function build(page, locale, template, translations, tgt) {
 }
 
 function main() {
+  // Start clean so removed pages and assets never linger in a deploy.
+  fs.rmSync(OUT, { recursive: true, force: true });
+  for (const entry of STATIC) {
+    fs.cpSync(path.join(ROOT, entry), path.join(OUT, entry), { recursive: true });
+  }
+
   // The home template owns the shared translations dictionary.
   const home = fs.readFileSync(path.join(ROOT, PAGES[0].template), "utf8");
   const translations = readTranslations(home);
