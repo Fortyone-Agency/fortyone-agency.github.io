@@ -187,7 +187,7 @@ function build(page, locale, template, translations, tgt) {
 
   // Same-page anchors only resolve on the home page; elsewhere point home.
   if (page.dir) {
-    html = html.replace(/href="#(services|cases|company|top)"/g, `href="${tgt.home}#$1"`);
+    html = html.replace(/href="#(services|cases|apps|company|top)"/g, `href="${tgt.home}#$1"`);
     // The active language control should remain an on-page link.
     html = html.replace(
       /(<a class="language-button is-active") href="[^"]+#top"/,

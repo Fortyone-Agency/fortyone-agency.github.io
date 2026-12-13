@@ -493,6 +493,42 @@
         line-height: var(--leading-normal);
       }
 
+      /* Our own apps: a quiet list, not another card grid. */
+      section.apps {
+        padding-top: 0;
+      }
+
+      .app-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--line);
+      }
+
+      .app-list li {
+        display: grid;
+        grid-template-columns: 10rem minmax(0, 1fr);
+        gap: var(--space-6);
+        align-items: baseline;
+        padding: var(--space-3) 0;
+        border-bottom: 1px solid var(--line);
+        font-size: var(--text-sm);
+      }
+
+      .app-list a {
+        font-weight: 600;
+        color: var(--ink);
+        transition: color 160ms ease;
+      }
+
+      .app-list a:hover {
+        color: var(--accent);
+      }
+
+      .app-list span {
+        color: var(--muted);
+      }
+
       .profile {
         margin-top: var(--space-4);
         border: 1px solid var(--line);
@@ -706,7 +742,7 @@
 
       .footer-top {
         display: grid;
-        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
         gap: var(--space-10);
         padding-bottom: var(--space-12);
       }
@@ -737,6 +773,12 @@
 
       .footer-links a:hover {
         color: var(--accent);
+      }
+
+      .footer-heading {
+        margin-bottom: var(--space-1);
+        font-weight: 600;
+        color: var(--ink);
       }
 
       .footer-bottom {
@@ -790,6 +832,11 @@
       }
 
       @media (max-width: 760px) {
+        .app-list li {
+          grid-template-columns: 1fr;
+          gap: var(--space-1);
+        }
+
         .nav {
           flex-direction: column;
           align-items: flex-start;
@@ -876,6 +923,7 @@
             >
               <a href="#services" data-i18n="navServices">支援内容</a>
               <a href="#cases" data-i18n="navCases">実績</a>
+              <a href="#apps" data-i18n="navApps">アプリ</a>
               <a href="#company" data-i18n="navCompany">会社情報</a>
               <a
                 class="button button-secondary"
@@ -1082,6 +1130,59 @@
           </div>
         </section>
 
+        <section id="apps" class="apps">
+          <div class="container">
+            <h2 class="section-kicker" data-i18n="appsKicker">自社アプリ</h2>
+            <ul class="app-list">
+              <li>
+                <a
+                  href="https://ranita-ai.fortyoneagency.com/ja/"
+                  data-i18n-attr="href"
+                  data-i18n-key="appRanitaHref"
+                  >Ranita</a
+                >
+                <span data-i18n="appRanitaLine">詐欺SMS・URL・QRコードを端末内AIでチェックするiPhoneアプリ</span>
+              </li>
+              <li>
+                <a
+                  href="https://times.fortyoneagency.com/ja/"
+                  data-i18n-attr="href"
+                  data-i18n-key="appTimesHref"
+                  >Times</a
+                >
+                <span data-i18n="appTimesLine">Macのメニューバーで使える世界時計</span>
+              </li>
+              <li>
+                <a
+                  href="https://hush-lens.fortyoneagency.com/ja/"
+                  data-i18n-attr="href"
+                  data-i18n-key="appHushLensHref"
+                  >Hush Lens</a
+                >
+                <span data-i18n="appHushLensLine">ファイルや録音から根拠つきで答える、プライベートなMacアプリ</span>
+              </li>
+              <li>
+                <a
+                  href="https://human-turn.fortyoneagency.com/ja/"
+                  data-i18n-attr="href"
+                  data-i18n-key="appHumanTurnHref"
+                  >Human Turn</a
+                >
+                <span data-i18n="appHumanTurnLine">レビューやCI、コーディングエージェントが対応を待っているときに知らせるMacアプリ</span>
+              </li>
+              <li>
+                <a
+                  href="https://shedly.fortyoneagency.com/ja/"
+                  data-i18n-attr="href"
+                  data-i18n-key="appShedlyHref"
+                  >Shedly</a
+                >
+                <span data-i18n="appShedlyLine">TAB譜で曲を覚えるギタリスト・ベーシストのためのMac練習アプリ</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
         <section id="company">
           <div class="container">
             <div class="section-head">
@@ -1188,8 +1289,44 @@
                 >
                 <a href="#services" data-i18n="navServices">支援内容</a>
                 <a href="#cases" data-i18n="navCases">実績</a>
+                <a href="#apps" data-i18n="navApps">アプリ</a>
                 <a href="#company" data-i18n="navCompany">会社情報</a>
                 <a href="privacy/" data-i18n="footerPrivacyLink">プライバシーポリシー</a>
+              </nav>
+            </div>
+            <div class="footer-col">
+              <nav class="footer-links" aria-labelledby="footer-apps-label">
+                <span id="footer-apps-label" class="footer-heading" data-i18n="footerAppsLabel">自社アプリ</span>
+                <a
+                  href="https://ranita-ai.fortyoneagency.com/ja/"
+                  data-i18n-attr="href"
+                  data-i18n-key="appRanitaHref"
+                  >Ranita</a
+                >
+                <a
+                  href="https://times.fortyoneagency.com/ja/"
+                  data-i18n-attr="href"
+                  data-i18n-key="appTimesHref"
+                  >Times</a
+                >
+                <a
+                  href="https://hush-lens.fortyoneagency.com/ja/"
+                  data-i18n-attr="href"
+                  data-i18n-key="appHushLensHref"
+                  >Hush Lens</a
+                >
+                <a
+                  href="https://human-turn.fortyoneagency.com/ja/"
+                  data-i18n-attr="href"
+                  data-i18n-key="appHumanTurnHref"
+                  >Human Turn</a
+                >
+                <a
+                  href="https://shedly.fortyoneagency.com/ja/"
+                  data-i18n-attr="href"
+                  data-i18n-key="appShedlyHref"
+                  >Shedly</a
+                >
               </nav>
             </div>
           </div>
@@ -1297,6 +1434,19 @@
           footerContactLink: "お問い合わせ",
           footerPrivacyLink: "プライバシーポリシー",
           footerNavLabel: "フッターナビゲーション",
+          navApps: "アプリ",
+          appsKicker: "自社アプリ",
+          appRanitaLine: "詐欺SMS・URL・QRコードを端末内AIでチェックするiPhoneアプリ",
+          appTimesLine: "Macのメニューバーで使える世界時計",
+          appHushLensLine: "ファイルや録音から根拠つきで答える、プライベートなMacアプリ",
+          appHumanTurnLine: "レビューやCI、コーディングエージェントが対応を待っているときに知らせるMacアプリ",
+          appShedlyLine: "TAB譜で曲を覚えるギタリスト・ベーシストのためのMac練習アプリ",
+          appRanitaHref: "https://ranita-ai.fortyoneagency.com/ja/",
+          appTimesHref: "https://times.fortyoneagency.com/ja/",
+          appHushLensHref: "https://hush-lens.fortyoneagency.com/ja/",
+          appHumanTurnHref: "https://human-turn.fortyoneagency.com/ja/",
+          appShedlyHref: "https://shedly.fortyoneagency.com/ja/",
+          footerAppsLabel: "自社アプリ",
           footerCopyright: "© {{year}} Fortyone Agency LLC. All rights reserved.",
         },
         en: {
@@ -1392,6 +1542,19 @@
           footerContactLink: "Contact Us",
           footerPrivacyLink: "Privacy Policy",
           footerNavLabel: "Footer navigation",
+          navApps: "Apps",
+          appsKicker: "Our apps",
+          appRanitaLine: "iPhone app that checks texts, links and QR codes for scams, on device",
+          appTimesLine: "World clocks in your Mac menu bar",
+          appHushLensLine: "Private answers from your files and recordings, on your Mac",
+          appHumanTurnLine: "Tells you when reviews, CI or coding agents need you, from your Mac menu bar",
+          appShedlyLine: "Mac practice app for guitarists and bassists learning songs from tabs",
+          appRanitaHref: "https://ranita-ai.fortyoneagency.com/",
+          appTimesHref: "https://times.fortyoneagency.com/",
+          appHushLensHref: "https://hush-lens.fortyoneagency.com/",
+          appHumanTurnHref: "https://human-turn.fortyoneagency.com/",
+          appShedlyHref: "https://shedly.fortyoneagency.com/",
+          footerAppsLabel: "Our apps",
           footerCopyright: "© {{year}} Fortyone Agency LLC. All rights reserved.",
         },
       };
