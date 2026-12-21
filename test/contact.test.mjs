@@ -54,11 +54,21 @@ test("delivers an enquiry to the inbox with the visitor as Reply-To", async () =
   assert.equal(email.from, "Fortyone Agency <hello@fortyoneagency.com>");
   assert.deepEqual(email.to, ["hello@fortyoneagency.com"]);
   assert.deepEqual(email.reply_to, ["hanako@example.com"]);
-  assert.equal(email.subject, "[お問い合わせ] セキュリティ・コンプライアンス支援");
+  assert.equal(email.subject, "[Enquiry] Security and compliance");
   assert.equal(email.html, undefined);
   for (const text of [submission.company, submission.name, submission.message, "FA-DBDD90DE"]) {
     assert.ok(email.text.includes(text), text);
   }
+});
+
+test("the enquiry's subject is in English from both forms", async () => {
+  await start();
+  await post(enquiry({ locale: "ja", service: "other" }));
+  await post(enquiry({ locale: "en", service: "other" }));
+  assert.deepEqual(
+    worker.calls.deliver.map(({ email }) => email.subject),
+    ["[Enquiry] Other or unsure", "[Enquiry] Other or unsure"]
+  );
 });
 
 test("accepts every topic in both languages, and a blank message", async () => {

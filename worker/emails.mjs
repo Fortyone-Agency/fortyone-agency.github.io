@@ -12,7 +12,7 @@ export function notificationEmail(enquiry, reference, receivedAt, config) {
   return {
     to: [config.to],
     reply_to: [enquiry.email],
-    subject: `[お問い合わせ] ${topic.ja}`,
+    subject: `[Enquiry] ${topic.en}`,
     text: [
       `会社名 / Company: ${enquiry.company}`,
       `お名前 / Name: ${enquiry.name}`,
@@ -21,7 +21,6 @@ export function notificationEmail(enquiry, reference, receivedAt, config) {
       `言語 / Language: ${enquiry.locale}`,
       `受付日時 / Received: ${tokyoTime(receivedAt)}`,
       `受付番号 / Reference: ${reference}`,
-      `個人情報の取り扱いへの同意 / Privacy policy accepted: はい / Yes`,
       "",
       "ご相談の詳細 / Message:",
       enquiry.message || "（未記入 / None）",
