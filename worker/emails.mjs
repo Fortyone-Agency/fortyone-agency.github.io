@@ -37,7 +37,7 @@ const ACKNOWLEDGEMENT = {
       "",
       "このメールは自動送信です。お心当たりのない場合は、破棄してください。",
       "",
-      "Fortyone Agency LLC",
+      "Ｆｏｒｔｙｏｎｅ　Ａｇｅｎｃｙ合同会社",
       "https://www.fortyoneagency.com/",
     ].join("\n"),
   },
