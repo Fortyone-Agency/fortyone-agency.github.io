@@ -16,6 +16,54 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fortyoneagency.com/" />
   </url>
   <url>
+    <loc>https://www.fortyoneagency.com/security/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.fortyoneagency.com/security/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fortyoneagency.com/en/security/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fortyoneagency.com/security/" />
+  </url>
+  <url>
+    <loc>https://www.fortyoneagency.com/en/security/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.fortyoneagency.com/security/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fortyoneagency.com/en/security/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fortyoneagency.com/security/" />
+  </url>
+  <url>
+    <loc>https://www.fortyoneagency.com/fractional-cto/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.fortyoneagency.com/fractional-cto/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fortyoneagency.com/en/fractional-cto/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fortyoneagency.com/fractional-cto/" />
+  </url>
+  <url>
+    <loc>https://www.fortyoneagency.com/en/fractional-cto/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.fortyoneagency.com/fractional-cto/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fortyoneagency.com/en/fractional-cto/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fortyoneagency.com/fractional-cto/" />
+  </url>
+  <url>
+    <loc>https://www.fortyoneagency.com/engineering-assessment/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.fortyoneagency.com/engineering-assessment/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fortyoneagency.com/en/engineering-assessment/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fortyoneagency.com/engineering-assessment/" />
+  </url>
+  <url>
+    <loc>https://www.fortyoneagency.com/en/engineering-assessment/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.fortyoneagency.com/engineering-assessment/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fortyoneagency.com/en/engineering-assessment/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fortyoneagency.com/engineering-assessment/" />
+  </url>
+  <url>
+    <loc>https://www.fortyoneagency.com/ai-development/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.fortyoneagency.com/ai-development/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fortyoneagency.com/en/ai-development/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fortyoneagency.com/ai-development/" />
+  </url>
+  <url>
+    <loc>https://www.fortyoneagency.com/en/ai-development/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.fortyoneagency.com/ai-development/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fortyoneagency.com/en/ai-development/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fortyoneagency.com/ai-development/" />
+  </url>
+  <url>
     <loc>https://www.fortyoneagency.com/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.fortyoneagency.com/privacy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.fortyoneagency.com/en/privacy/" />

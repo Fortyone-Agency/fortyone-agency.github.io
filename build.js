@@ -4,6 +4,8 @@
  *
  *   template.html  ->  dist/index.html      (Japanese, canonical /)
  *                  ->  dist/en/index.html   (English,  canonical /en/)
+ *   services.js    ->  dist/<slug>/ and dist/en/<slug>/, using the home
+ *                      page's header, footer and stylesheet
  *
  * The template carries the Japanese copy inline plus a `translations`
  * object. For each locale we swap every [data-i18n] node's text, set the
@@ -15,10 +17,18 @@
 
 const fs = require("fs");
 const path = require("path");
+const SERVICES = require("./services.js");
 
 const ORIGIN = "https://www.fortyoneagency.com";
 const ROOT = __dirname;
 const OUT = path.join(ROOT, "dist");
+
+/** The enquiry form: its short link, and the full URL that accepts prefills. */
+const FORM_LINK = "https://forms.gle/3dkUV9m5ZY8dhi1JA";
+const FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSdWps0nMhsrU7Iv-veiC6KOgdT6x6uVIuir7LO125xMHnbQ2A/viewform";
+/** The form's "Message / お問い合わせ内容" field. */
+const FORM_MESSAGE_FIELD = "entry.1166293520";
 
 /** Files and folders copied into dist/ unchanged. */
 const STATIC = [
@@ -40,11 +50,12 @@ const STATIC = [
 const PAGES = [
   { template: "template.html", dir: "" },
   { template: "privacy.template.html", dir: "privacy/" },
+  ...SERVICES.map((service) => ({ service, dir: `${service.slug}/` })),
 ];
 
 const LOCALES = {
-  ja: { root: "", href: `${ORIGIN}/` },
-  en: { root: "en/", href: `${ORIGIN}/en/` },
+  ja: { root: "", href: `${ORIGIN}/`, og: "ja_JP" },
+  en: { root: "en/", href: `${ORIGIN}/en/`, og: "en_GB" },
 };
 
 /** Output path + canonical URL + asset prefix for one page in one locale. */
@@ -131,7 +142,7 @@ function buildSwitcher(page, locale) {
             </div>`;
 }
 
-function headTags(page, locale) {
+function headTags(page, locale, dict) {
   const url = (l) => `${ORIGIN}/${LOCALES[l].root}${page.dir}`;
   const alts = Object.keys(LOCALES)
     .map((l) => `    <link rel="alternate" hreflang="${l}" href="${url(l)}" />`)
@@ -140,12 +151,189 @@ function headTags(page, locale) {
     `    <link rel="canonical" href="${url(locale)}" />`,
     alts,
     `    <link rel="alternate" hreflang="x-default" href="${url("ja")}" />`,
+    `    <meta property="og:type" content="website" />`,
+    `    <meta property="og:site_name" content="Fortyone Agency" />`,
+    `    <meta property="og:locale" content="${LOCALES[locale].og}" />`,
+    `    <meta property="og:title" content="${dict.pageTitle}" />`,
+    `    <meta property="og:description" content="${dict.metaDescription}" />`,
+    `    <meta property="og:url" content="${url(locale)}" />`,
+    `    <meta property="og:image" content="${ORIGIN}/apple-touch-icon.png" />`,
+    `    <meta name="twitter:card" content="summary" />`,
   ].join("\n");
 }
 
+/** Company details for search engines. Home page only. */
+function organizationTag() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Fortyone Agency LLC",
+    url: `${ORIGIN}/`,
+    logo: `${ORIGIN}/apple-touch-icon.png`,
+    foundingDate: "2024-07-01",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "道玄坂1丁目10番8号 渋谷道玄坂東急ビル2F−C",
+      addressLocality: "渋谷区",
+      addressRegion: "東京都",
+      postalCode: "150-0043",
+      addressCountry: "JP",
+    },
+  };
+  return `    <script type="application/ld+json">${JSON.stringify(data)}</script>\n`;
+}
+
+/**
+ * Reports service page views and contact link clicks to Google Analytics.
+ * A click only means the form was opened, so it is not counted as a lead.
+ */
+function trackingTag(page, locale) {
+  const context = JSON.stringify({
+    service: page.service ? page.service.slug : "none",
+    locale,
+  });
+  return `
+    <script>
+      (function () {
+        var context = ${context};
+        function send(name, extra) {
+          if (typeof gtag === "function") {
+            gtag("event", name, Object.assign({}, context, extra));
+          }
+        }
+        if (context.service !== "none") send("service_view");
+        document.addEventListener("click", function (event) {
+          var link = event.target.closest(
+            'a[href^="https://forms.gle/"], a[href^="https://docs.google.com/forms/"]'
+          );
+          if (!link) return;
+          var area = link.closest("header, footer, .hero, .cta");
+          var placement = !area
+            ? "body"
+            : area.matches("header, footer")
+              ? area.tagName.toLowerCase()
+              : area.matches(".hero")
+                ? "hero"
+                : "contact";
+          send("contact_click", { placement: placement });
+        });
+      })();
+    </script>
+  `;
+}
+
+/** Enquiry form URL with the service name already in the message field. */
+function serviceFormUrl(copy, locale) {
+  const label = locale === "ja" ? "ご相談のサービス：" : "Service: ";
+  const query = new URLSearchParams({
+    usp: "pp_url",
+    [FORM_MESSAGE_FIELD]: `${label}${copy.topic}\n\n`,
+  });
+  return `${FORM_URL}?${query}`.replace(/&/g, "&amp;");
+}
+
+const SECTION_BODY = {
+  list: ({ items }) => `<ul class="plain-list">
+              ${items.map((item) => `<li>${item}</li>`).join("\n              ")}
+            </ul>`,
+  cards: ({ items }) => `<div class="card-grid is-pair">
+              ${items
+                .map(
+                  ([title, body]) => `<article class="card">
+                <h3>${title}</h3>
+                <p>${body}</p>
+              </article>`
+                )
+                .join("\n              ")}
+            </div>`,
+  rows: ({ items }) => `<div class="service-list">
+              ${items
+                .map(
+                  ([title, body], i) => `<article class="service-row">
+                <div class="service-index" aria-hidden="true">${String(i + 1).padStart(2, "0")}</div>
+                <h3>${title}</h3>
+                <p>${body}</p>
+              </article>`
+                )
+                .join("\n              ")}
+            </div>`,
+};
+
+function serviceSection(section) {
+  const intro = section.intro
+    ? `\n                <p>${section.intro}</p>`
+    : "";
+  const follow = section.follow
+    ? `\n            <p class="section-follow">${section.follow}</p>`
+    : "";
+  return `        <section>
+          <div class="container">
+            <div class="section-head">
+              <div class="section-intro">
+                <h2>${section.title}</h2>${intro}
+              </div>
+            </div>
+            ${SECTION_BODY[section.kind](section)}${follow}
+          </div>
+        </section>`;
+}
+
+/** The <main> of one service page. build() adds the service to FORM_LINK. */
+function serviceMain(copy, dict, locale) {
+  const about = locale === "ja" ? "会社情報を見る" : "About Fortyone Agency";
+  const newTab =
+    locale === "ja"
+      ? '<span class="sr-only">（Googleフォームが新しいタブで開きます）</span>'
+      : '<span class="sr-only"> (opens Google Forms in a new tab)</span>';
+  const { hero, contact, sections } = copy;
+  const cta = `<a class="button button-primary" href="${FORM_LINK}" target="_blank" rel="noopener noreferrer">${hero.cta}${newTab}</a>`;
+  return `<main id="top" class="service-page">
+        <section class="hero">
+          <div class="container">
+            <div class="hero-copy">
+              <div class="section-kicker">${hero.name}</div>
+              <h1>${hero.title}</h1>
+              <p class="lead">${hero.lead}</p>
+              <div class="hero-actions">
+                ${cta}
+              </div>
+              <p class="hero-note">${hero.evidence} <a href="#company">${about}</a></p>
+            </div>
+          </div>
+        </section>
+
+${sections.map(serviceSection).join("\n\n")}
+
+        <section class="cta" id="contact">
+          <div class="container">
+            <div class="cta-panel">
+              <div class="cta-copy">
+                <div class="section-kicker" style="color: var(--accent-warm)">${hero.name}</div>
+                <h2>${contact.title}</h2>
+                <p>${contact.body}</p>
+                <p class="cta-offer">${dict.contactOffer}</p>
+                <p class="cta-note">${dict.contactNote}</p>
+              </div>
+              <div class="cta-actions">
+                ${cta}
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>`;
+}
+
 function build(page, locale, template, translations, tgt) {
-  const dict = translations[locale];
+  let dict = translations[locale];
   let html = template;
+
+  // Service pages keep the home page's shell and swap in their own <main>.
+  if (page.service) {
+    const copy = page.service[locale];
+    dict = { ...dict, pageTitle: copy.title, metaDescription: copy.description };
+    html = html.replace(/<main[\s\S]*<\/main>/, () => serviceMain(copy, dict, locale));
+    html = html.replaceAll(FORM_LINK, () => serviceFormUrl(copy, locale));
+  }
 
   html = applyText(html, dict);
   // {{year}} is stamped at build time so the copyright never goes stale.
@@ -173,7 +361,7 @@ function build(page, locale, template, translations, tgt) {
   // Canonical + hreflang, inserted right after the description meta.
   html = html.replace(
     /(<meta\s+name="description"[\s\S]*?\/>)/,
-    `$1\n${headTags(page, locale)}`
+    (meta) => `${meta}\n${headTags(page, locale, dict)}`
   );
 
   // Relative assets climb back to the site root.
@@ -185,9 +373,14 @@ function build(page, locale, template, translations, tgt) {
     );
   }
 
+  // Links to the privacy policy are written relative to the home page.
+  if (page.dir) {
+    html = html.replace(/href=(["'])privacy\/\1/g, `href=$1${tgt.home}privacy/$1`);
+  }
+
   // Same-page anchors only resolve on the home page; elsewhere point home.
   if (page.dir) {
-    html = html.replace(/href="#(services|cases|apps|company|top)"/g, `href="${tgt.home}#$1"`);
+    html = html.replace(/href="#(services|cases|company|top)"/g, `href="${tgt.home}#$1"`);
     // The active language control should remain an on-page link.
     html = html.replace(
       /(<a class="language-button is-active") href="[^"]+#top"/,
@@ -198,8 +391,10 @@ function build(page, locale, template, translations, tgt) {
   // Drop the runtime i18n script entirely — copy is now static.
   html = html.replace(
     /\n\s*<script>(?:(?!<\/script>)[\s\S])*<\/script>\s*(?=<\/body>)/,
-    "\n  "
+    () => `\n${trackingTag(page, locale)}`
   );
+
+  if (!page.dir) html = html.replace("  </head>", () => `${organizationTag()}  </head>`);
 
   return html;
 }
@@ -214,10 +409,15 @@ function main() {
   // The home template owns the shared translations dictionary.
   const home = fs.readFileSync(path.join(ROOT, PAGES[0].template), "utf8");
   const translations = readTranslations(home);
+  const styles = home.match(/<style>([\s\S]*?)<\/style>/)[1];
 
   for (const page of PAGES) {
-    const template = fs.readFileSync(path.join(ROOT, page.template), "utf8");
-    const dicts = page.dir ? readTranslations(template) : translations;
+    const template = page.service
+      ? home
+      : fs
+          .readFileSync(path.join(ROOT, page.template), "utf8")
+          .replace("{{styles}}", () => styles);
+    const dicts = page.dir && !page.service ? readTranslations(template) : translations;
     for (const locale of Object.keys(LOCALES)) {
       const tgt = target(page, locale);
       fs.mkdirSync(path.dirname(tgt.out), { recursive: true });

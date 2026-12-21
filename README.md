@@ -4,8 +4,8 @@ Static bilingual site for Fortyone Agency LLC.
 
 ## Editing content
 
-**Edit `template.html` and `privacy.template.html`.** The pages in `dist/` are
-generated, ignored by Git, and overwritten on every build.
+**Edit `template.html`, `services.js` and `privacy.template.html`.** The pages in
+`dist/` are generated, ignored by Git, and overwritten on every build.
 
 `template.html` holds the Japanese copy inline (so it is readable on its own)
 plus a `translations` object near the bottom with both locales. To change copy:
@@ -28,6 +28,11 @@ and generates:
 | `dist/en/index.html`         | English  | `https://www.fortyoneagency.com/en/`         |
 | `dist/privacy/index.html`    | Japanese | `https://www.fortyoneagency.com/privacy/`    |
 | `dist/en/privacy/index.html` | English  | `https://www.fortyoneagency.com/en/privacy/` |
+| `dist/<slug>/index.html`     | Japanese | `https://www.fortyoneagency.com/<slug>/`     |
+| `dist/en/<slug>/index.html`  | English  | `https://www.fortyoneagency.com/en/<slug>/`  |
+
+The service page slugs are `security`, `fractional-cto`,
+`engineering-assessment` and `ai-development`.
 
 To preview locally the way Cloudflare serves it:
 
@@ -42,12 +47,28 @@ node build.js && npx wrangler dev
 and the stylesheet. `privacy.template.html` is the privacy policy and carries
 its own dictionary.
 
-**The stylesheet lives in `template.html`.** If you change it, copy the
-`<style>` block into `privacy.template.html` too — they are kept in sync by
-hand.
+`services.js` holds the copy for the four service pages in both locales. They
+have no template of their own: the build takes the home page, keeps its header,
+footer and stylesheet, and replaces `<main>`. In Japanese headings, add
+`<wbr />` wherever a line may break; without it, long headings overflow on
+phones.
+
+**The stylesheet lives in `template.html`.** The build copies it into every
+other page, including `{{styles}}` in `privacy.template.html`.
 
 Adding `sitemap.xml` entries for new pages is also manual. A new root-level
 asset must be added to `STATIC` in `build.js`, or it won't be deployed.
+
+## Enquiry form and analytics
+
+Every contact link opens the same Google Form. On service pages, `build.js`
+adds the service name to the form's message field. If the form is replaced,
+update `FORM_LINK`, `FORM_URL` and `FORM_MESSAGE_FIELD`, plus the links in both
+templates.
+
+Google Analytics receives `service_view` on service pages and `contact_click`
+with `service`, `locale` and `placement` (`header`, `hero`, `contact` or
+`footer`). A click means the form was opened, not that an enquiry was sent.
 
 ## Placeholders
 
@@ -92,4 +113,4 @@ refreshes the `{{year}}` stamp.
 ## Other files
 
 - `logo.svg`, `logos/` — brand mark and client logos (vectorised; no live fonts)
-- `sitemap.xml`, `robots.txt` — reference the two canonical URLs
+- `sitemap.xml`, `robots.txt` — list the canonical URLs
