@@ -18,8 +18,8 @@
     "RateLimiter": { "type": "durable-object", "storage": "sqlite" },
     "SubmissionLedger": { "type": "durable-object", "storage": "sqlite" }
   },
-  // This repository is public. RESEND_API_KEY and TURNSTILE_SECRET_KEY are Worker
-  // secrets, set in Cloudflare. See README.md.
+  // This repository is public. RESEND_API_KEY, TURNSTILE_SECRET_KEY and
+  // SLACK_WEBHOOK_URL are Worker secrets, set in Cloudflare. See README.md.
   "vars": {
     // The sender's domain must be verified in Resend.
     "CONTACT_FROM": "Fortyone Agency <hello@fortyoneagency.com>",

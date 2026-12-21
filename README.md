@@ -85,7 +85,11 @@ submission IDs as keyed hashes for up to 24 hours. Enquiries themselves are not
 stored there; they stay in the mailbox and, for 30 days, in Resend. Resend stores
 data in the United States whichever sending region the domain uses.
 
-After that, the visitor gets a short thank-you email in the language of the page
+A copy of the email goes to a Slack channel through an incoming webhook. The email
+is the record: if Slack fails, the enquiry is unaffected and the Worker logs a
+reason starting with `slack_`. Deleting an enquiry means deleting it in both places.
+
+The visitor also gets a short thank-you email in the language of the page
 they used, at most once a day per address. Its copy is in `worker/emails.mjs`. If
 it fails, the enquiry is unaffected. Replies to it go to `CONTACT_FROM`, so keep
 that an address someone reads.
@@ -99,6 +103,7 @@ this site, and this repository is public.
 | --------------------------- | ---------------- | -------------------------------------------------- |
 | `RESEND_API_KEY`            | Worker secret    | Resend API key with sending access only            |
 | `TURNSTILE_SECRET_KEY`      | Worker secret    | The Turnstile widget's secret key                  |
+| `SLACK_WEBHOOK_URL`         | Worker secret    | Incoming webhook of the Slack channel              |
 | `CONTACT_FROM`              | `wrangler.jsonc` | `Name <address>` on a domain verified in Resend    |
 | `CONTACT_TO`                | `wrangler.jsonc` | The inbox that receives enquiries                  |
 | `ALLOWED_ORIGINS`           | `wrangler.jsonc` | Origins that may submit the form                   |

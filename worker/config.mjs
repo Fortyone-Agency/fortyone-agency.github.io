@@ -36,6 +36,8 @@ export function readConfig(env) {
       to: env.CONTACT_TO.trim(),
       origins: list(env.ALLOWED_ORIGINS),
       hostnames: list(env.TURNSTILE_HOSTNAMES),
+      // Not in REQUIRED: a Slack problem must never stop an enquiry.
+      slackWebhook: env.SLACK_WEBHOOK_URL?.trim(),
       rateLimit,
     },
   };

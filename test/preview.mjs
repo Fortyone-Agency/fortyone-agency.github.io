@@ -1,6 +1,7 @@
 /**
  * Serves the site at http://localhost:8790.
- * Emails are printed here instead of sent. The page loads Cloudflare's real
+ * Emails and
+ * Slack messages are printed here instead of sent. The page loads Cloudflare's real
  * Turnstile script with a test key that always passes.
  */
 
@@ -34,6 +35,11 @@ worker.providers.deliver = (email, key) => {
 worker.providers.acknowledge = (email) => {
   print(email);
   return Response.json({ id: "email-id" });
+};
+
+worker.providers.slack = (message) => {
+  console.log(`\n--- Slack message not sent (preview) ---\n${message.text}`);
+  return new Response("ok");
 };
 
 createServer(async (request, response) => {

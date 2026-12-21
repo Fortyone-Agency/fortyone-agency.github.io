@@ -1,10 +1,12 @@
 # Settings for the contact form. Copy to .dev.vars for `npx wrangler dev`.
-# In production these two are Worker secrets, never committed:
+# In production these three are Worker secrets, never committed:
 
 # Resend API key with "Sending access" only.
 RESEND_API_KEY=re_placeholder
 # Private key of the Turnstile widget. This one is Cloudflare's always-pass test key.
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+# Slack incoming webhook that receives a copy of each enquiry. Empty turns it off.
+SLACK_WEBHOOK_URL=
 
 # These override "vars" in wrangler.jsonc while developing:
 

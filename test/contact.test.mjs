@@ -183,6 +183,7 @@ test("a rejected delivery is not a success, and a retry sends it", async () => {
   assert.equal(failure.status, 502);
   assert.equal(failure.body.ok, false);
   assert.equal(worker.calls.acknowledge.length, 0);
+  assert.equal(worker.calls.slack.length, 0);
 
   worker.providers.deliver = worker.resend;
   assert.equal((await post(submission)).status, 200);
@@ -271,6 +272,46 @@ test("a failed acknowledgement changes nothing for the visitor or the inbox", as
   assert.equal(worker.calls.acknowledge.length, 1);
 });
 
+test("Slack gets the same content as the email, once", async () => {
+  await start();
+  const submission = enquiry();
+  await post(submission);
+  await post(submission);
+  await sleep(300);
+  const { email } = worker.calls.deliver[0];
+  assert.equal(worker.calls.slack.length, 1);
+  assert.equal(worker.calls.slack[0].text, `${email.subject}\n\n${email.text}`);
+});
+
+test("a visitor can't mention people or add markup in Slack", async () => {
+  await start();
+  await post(enquiry({ company: "A & B", message: "<!channel> <https://example.com|click> *bold*" }));
+  await sleep(300);
+  const [message] = worker.calls.slack;
+  assert.doesNotMatch(message.text, /[<>]/);
+  assert.match(message.text, /A &amp; B/);
+  assert.match(message.text, /&lt;!channel&gt;/);
+  assert.equal(message.mrkdwn, false);
+});
+
+test("a Slack problem never affects the enquiry", async () => {
+  await start();
+  worker.providers.slack = () => new Response("channel_is_archived", { status: 410 });
+  assert.equal((await post(enquiry())).status, 200);
+  await sleep(300);
+  assert.equal(worker.calls.deliver.length, 1);
+  assert.equal(worker.calls.acknowledge.length, 1);
+  assert.match(worker.logs(), /slack_http_410/);
+});
+
+test("without a webhook the enquiry still arrives, and the log says why Slack is quiet", async () => {
+  await start({}, { SLACK_WEBHOOK_URL: "" });
+  assert.equal((await post(enquiry())).status, 200);
+  await sleep(300);
+  assert.equal(worker.calls.deliver.length, 1);
+  assert.match(worker.logs(), /slack_not_configured/);
+});
+
 test("logs contain no personal data, tokens or addresses", async () => {
   await start({ RATE_LIMIT_ATTEMPTS: "2" });
   await post(enquiry());
@@ -283,7 +324,7 @@ test("logs contain no personal data, tokens or addresses", async () => {
   assert.match(logs, /"outcome":"accepted"/);
   assert.match(logs, /delivery_validation_error/);
   assert.match(logs, /rate_limited/);
-  assert.doesNotMatch(logs, /サンプル|山田|hanako|質問票|test-token|203\.0\.113|hello@|re_test/);
+  assert.doesNotMatch(logs, /サンプル|山田|hanako|質問票|test-token|203\.0\.113|hello@|re_test|hooks\.slack/);
 });
 
 test("the static site and its 404s still work", async () => {

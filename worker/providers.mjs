@@ -1,4 +1,4 @@
-/** Calls to Cloudflare Turnstile and Resend. */
+/** Calls to Cloudflare Turnstile, Resend and Slack. */
 
 import { TURNSTILE_ACTION } from "../contact/schema.mjs";
 
@@ -58,4 +58,26 @@ export async function sendEmail(email, idempotencyKey, config) {
   // Only the error's name: Resend's messages can quote email addresses.
   const { name } = await response.json().catch(() => ({}));
   return { accepted: false, reason: name ?? `http_${response.status}` };
+}
+
+/**
+ * Posts plain text to the webhook's channel. Returns { accepted: true } or
+ * { accepted: false, reason }.
+ */
+export async function postToSlack(text, config) {
+  if (!config.slackWebhook) return { accepted: false, reason: "not_configured" };
+  // Unescaped, a visitor could type <!channel> and notify everyone.
+  const escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  let response;
+  try {
+    response = await fetch(config.slackWebhook, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: escaped, mrkdwn: false, unfurl_links: false, unfurl_media: false }),
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch (error) {
+    return { accepted: false, reason: error.name === "TimeoutError" ? "timeout" : "network" };
+  }
+  return response.ok ? { accepted: true } : { accepted: false, reason: `http_${response.status}` };
 }

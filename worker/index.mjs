@@ -6,7 +6,7 @@
 import { validateRequest } from "../contact/schema.mjs";
 import { readConfig } from "./config.mjs";
 import { acknowledgementEmail, notificationEmail } from "./emails.mjs";
-import { sendEmail, verifyChallenge } from "./providers.mjs";
+import { postToSlack, sendEmail, verifyChallenge } from "./providers.mjs";
 
 export { RateLimiter, SubmissionLedger } from "./state.mjs";
 
@@ -77,11 +77,8 @@ async function handleContact(request, env, ctx) {
   if (reservation.status === "conflict") return fail(409, "submission_conflict");
   if (reservation.status === "in_flight") return fail(503, "in_progress", {}, { "Retry-After": "5" });
 
-  const delivery = await sendEmail(
-    notificationEmail(enquiry, reference, reservation.receivedAt, config),
-    `contact/${enquiry.submissionId}`,
-    config
-  );
+  const notification = notificationEmail(enquiry, reference, reservation.receivedAt, config);
+  const delivery = await sendEmail(notification, `contact/${enquiry.submissionId}`, config);
   // If this write fails, a retry still can't send twice: Resend knows the key.
   await ledger.settle(delivery.accepted).catch(() => log("error", { ...context, reason: "ledger" }));
 
@@ -93,8 +90,15 @@ async function handleContact(request, env, ctx) {
   }
 
   log("accepted", context);
+  ctx.waitUntil(copyToSlack(notification, config, context));
   ctx.waitUntil(acknowledge(enquiry, env, config, context));
   return succeed(reference);
+}
+
+/** Runs after the response. The email is the record, so a failure is only logged. */
+async function copyToSlack({ subject, text }, config, context) {
+  const post = await postToSlack(`${subject}\n\n${text}`, config);
+  if (!post.accepted) log("error", { ...context, reason: `slack_${post.reason}` });
 }
 
 /** Runs after the response. A failure is logged and changes nothing else. */
