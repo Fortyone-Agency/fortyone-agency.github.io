@@ -82,7 +82,7 @@
         --space-20: 5rem;
         --space-24: 6rem;
 
-        --section-y: clamp(4rem, 8vw, 6rem);
+        --section-y: clamp(3rem, 6vw, 4.5rem);
 
         /* ---- Radius & elevation ---------------------------------------- */
         --radius-sm: 4px;
@@ -299,14 +299,17 @@
       }
 
       /* Scales down on phones so the first line of the headline stays whole. */
-      .hero-copy h1:lang(ja),
+      .hero-copy h1:lang(ja) {
+        font-size: clamp(1.75rem, 8vw, 3.5rem);
+      }
+
       .legal h1:lang(ja) {
         font-size: clamp(1.75rem, 8.8vw, 4.5rem);
       }
 
       /* English headlines run longer, so they shrink further on phones. */
       .hero-copy h1:lang(en) {
-        font-size: clamp(2.25rem, 7vw, 4.5rem);
+        font-size: clamp(2rem, 5.5vw, 3.5rem);
       }
 
       .hero-copy p,
