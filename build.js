@@ -30,7 +30,7 @@ const OUT = process.env.OUT_DIR || path.join(ROOT, "dist");
  * Where every contact link goes: "google-forms" or "contact-page". This one
  * setting switches the links, their wording and the privacy policy together.
  */
-const CONTACT_FLOW = process.env.CONTACT_FLOW || "google-forms";
+const CONTACT_FLOW = process.env.CONTACT_FLOW || "contact-page";
 
 /** Turnstile's public site key. Without it the contact page isn't built. */
 const TURNSTILE_SITE_KEY = process.env.TURNSTILE_SITE_KEY ?? "0x4AAAAAAG583iYiuC_dJXm7";
