@@ -1,0 +1,12 @@
+{
+  "name": "fortyone-agency-site",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "preview": "node test/preview.mjs",
+    "test": "node build.js && node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  }
+}

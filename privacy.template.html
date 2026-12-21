@@ -56,9 +56,8 @@
               <a href="#company" data-i18n="navCompany">会社情報</a>
               <a
                 class="button button-secondary"
-                href="https://forms.gle/3dkUV9m5ZY8dhi1JA"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="contact/"
+                data-contact-link
                 data-i18n="navContact"
                 >お問い合わせ</a
               >
@@ -147,9 +146,8 @@
               <nav class="footer-links" aria-labelledby="footer-nav-label">
                 <span id="footer-nav-label" hidden data-i18n="footerNavLabel">フッターナビゲーション</span>
                 <a
-                  href="https://forms.gle/3dkUV9m5ZY8dhi1JA"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="contact/"
+                  data-contact-link
                   data-i18n="footerContactLink"
                   >お問い合わせ</a
                 >
@@ -242,6 +240,16 @@
           privacyContactBody:
             "本方針に関するお問い合わせは、お問い合わせフォームよりご連絡ください。",
           privacyUpdated: "最終更新日：2026年8月2日",
+          // These replace the entries above once CONTACT_FLOW is "contact-page".
+          contactPageOverrides: {
+            privacyCollectBody:
+              "当社は、お問い合わせフォームを通じてご入力いただいた会社名、お名前、メールアドレス、ご相談内容などの情報を取得します。送信時には、不正な送信を防ぐため、IPアドレスやブラウザに関する情報も利用します。また、Google Analyticsを利用し、Cookie等を通じて閲覧ページ、ブラウザや端末に関する情報、参照元、おおよその地域などの利用情報を収集します。",
+            privacyExternalBody:
+              "お問い合わせフォームに入力された内容は、Cloudflareのサーバーで処理したうえで、メール配信サービスのResendを通じて当社のメールボックス（Google Workspace）に届きます。送信されたメールの内容と配信記録は、米国にあるResendのサーバーにも30日間保存されます。フォームへの不正な送信を防ぐため、Cloudflare Turnstileを利用しており、IPアドレスやブラウザに関する情報がCloudflareへ送信されます。また、当ウェブサイトはGoogle FontsおよびGoogle Analyticsを利用しており、サービスの提供とアクセス解析のために利用情報がGoogle LLCへ送信されます。これらのサービスにおける情報の取り扱いは、各社のプライバシーポリシーに従います。",
+            privacyRetentionBody:
+              "お問い合わせの内容とその後のやり取りは、当社のメールボックスに保管します。取得した情報は、利用目的の達成に必要な期間を超えて保管しません。不要となった情報は適切に削除します。",
+            privacyUpdated: "最終更新日：2026年12月21日",
+          },
           footerAddress:
             "〒150-0043<br />東京都渋谷区道玄坂1丁目10番8号<br />渋谷道玄坂東急ビル2F−C",
           footerContactLink: "お問い合わせ",
@@ -292,6 +300,15 @@
           privacyContactBody:
             "For any questions about this policy, please get in touch via the contact form.",
           privacyUpdated: "Last updated: 2 August 2026",
+          contactPageOverrides: {
+            privacyCollectBody:
+              "We collect the company name, name, email address and enquiry details you provide through our contact form. When you submit it, we also use your IP address and browser information to prevent abuse. We also use Google Analytics, which uses cookies and similar technologies to collect usage data such as pages viewed, browser and device information, referral source, and approximate location.",
+            privacyExternalBody:
+              "What you enter in our contact form is processed on Cloudflare’s servers and delivered to our mailbox (Google Workspace) through Resend, an email delivery service. Resend also keeps the content of the email and its delivery records on servers in the United States for 30 days. To prevent abuse, the form uses Cloudflare Turnstile, which sends your IP address and browser information to Cloudflare. This website also uses Google Fonts and Google Analytics, which send usage data to Google LLC to provide their services and measure website traffic. Information handled by these services is subject to each company’s own privacy policy.",
+            privacyRetentionBody:
+              "We keep your enquiry and any correspondence that follows in our mailbox. We keep information no longer than necessary to fulfil the purposes above, and delete it appropriately once it is no longer needed.",
+            privacyUpdated: "Last updated: 21 December 2026",
+          },
           footerAddress:
             "Shibuya Dogenzaka Tokyu Building 2F-C<br />Dogenzaka 1-10-8<br />Shibuya-ku, Tokyo 150-0043<br />Japan",
           footerContactLink: "Contact Us",

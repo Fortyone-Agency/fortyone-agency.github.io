@@ -1,0 +1,25 @@
+# Settings for the contact form. Copy to .dev.vars for `npx wrangler dev`.
+# In production these two are Worker secrets, never committed:
+
+# Resend API key with "Sending access" only.
+RESEND_API_KEY=re_placeholder
+# Private key of the Turnstile widget. This one is Cloudflare's always-pass test key.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# These override "vars" in wrangler.jsonc while developing:
+
+# Sender, on a domain verified in Resend.
+CONTACT_FROM=Fortyone Agency <website@example.com>
+# Inbox that receives enquiries.
+CONTACT_TO=inbox@example.com
+# Comma-separated origins allowed to submit the form.
+ALLOWED_ORIGINS=http://localhost:8787
+# Comma-separated hostnames Turnstile may report. The test key reports example.com.
+TURNSTILE_HOSTNAMES=example.com
+# Attempts allowed per source in each window.
+RATE_LIMIT_ATTEMPTS=5
+RATE_LIMIT_WINDOW_SECONDS=600
+
+# The build reads three more public settings from the environment or build.js:
+# CONTACT_FLOW, TURNSTILE_SITE_KEY and BOOKING_URL. With the test secret above, build
+# with TURNSTILE_SITE_KEY=1x00000000000000000000AA, the matching test site key.

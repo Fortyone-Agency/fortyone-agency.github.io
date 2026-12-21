@@ -1,8 +1,37 @@
 {
-  // Static site: Cloudflare serves dist/ with no Worker script.
+  // Cloudflare serves dist/. The Worker only runs for paths with no file there:
+  // it answers POST /api/contact and returns 404 for the rest.
   "name": "fortyone-agency",
   "compatibility_date": "2026-11-14",
+  "main": "worker/index.mjs",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "RATE_LIMITER", "class_name": "RateLimiter" },
+      { "name": "SUBMISSIONS", "class_name": "SubmissionLedger" }
+    ]
+  },
+  "exports": {
+    "RateLimiter": { "type": "durable-object", "storage": "sqlite" },
+    "SubmissionLedger": { "type": "durable-object", "storage": "sqlite" }
+  },
+  // This repository is public. RESEND_API_KEY and TURNSTILE_SECRET_KEY are Worker
+  // secrets, set in Cloudflare. See README.md.
+  "vars": {
+    // The sender's domain must be verified in Resend.
+    "CONTACT_FROM": "Fortyone Agency <hello@fortyoneagency.com>",
+    "CONTACT_TO": "hello@fortyoneagency.com",
+    "ALLOWED_ORIGINS": "https://www.fortyoneagency.com",
+    "TURNSTILE_HOSTNAMES": "www.fortyoneagency.com",
+    "RATE_LIMIT_ATTEMPTS": "5",
+    "RATE_LIMIT_WINDOW_SECONDS": "600"
+  },
+  "observability": {
+    "enabled": true,
+    // Invocation logs record visitors' IP addresses, so keep only our own.
+    "logs": { "invocation_logs": false }
   }
 }
