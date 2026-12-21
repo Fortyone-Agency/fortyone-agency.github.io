@@ -248,15 +248,17 @@ test("the acknowledgement is in the language of the page", async () => {
   assert.doesNotMatch(english.text, /[ぁ-んァ-ヶ一-龠]/);
 });
 
-test("the acknowledgement is fixed copy, once a day per address", async () => {
+test("the acknowledgement is fixed copy, at most three a day per address", async () => {
   await start();
-  await post(enquiry({ locale: "en" }));
-  await sleep(300);
-  await post(enquiry({ locale: "en", email: "HANAKO@example.com" }));
-  await sleep(300);
+  for (const email of ["hanako@example.com", "HANAKO@example.com", "hanako@example.com", "hanako@example.com"]) {
+    assert.equal((await post(enquiry({ locale: "en", email }))).status, 200);
+    await sleep(200);
+  }
 
   const sent = worker.calls.acknowledge;
-  assert.equal(sent.length, 1);
+  assert.equal(sent.length, 3);
+  assert.equal(worker.calls.deliver.length, 4);
+  assert.match(worker.logs(), /acknowledgement_limit/);
   assert.deepEqual(sent[0].email.to, ["hanako@example.com"]);
   assert.doesNotMatch(sent[0].email.text, /サンプル|山田|質問票/);
 });

@@ -12,6 +12,7 @@ export { RateLimiter, SubmissionLedger } from "./state.mjs";
 
 const MAX_BODY_BYTES = 32 * 1024;
 const DAY_SECONDS = 24 * 60 * 60;
+const ACKNOWLEDGEMENTS_PER_DAY = 3;
 
 export default {
   async fetch(request, env, ctx) {
@@ -104,10 +105,13 @@ async function copyToSlack({ subject, text }, config, context) {
 /** Runs after the response. A failure is logged and changes nothing else. */
 async function acknowledge(enquiry, env, config, context) {
   try {
-    // One a day per address, so the form can't be used to flood someone.
+    // Limited per address, so the form can't be used to flood someone.
     const recipient = await keyedHash(`recipient:${enquiry.email.toLowerCase()}`, config);
-    const limit = await env.RATE_LIMITER.getByName(recipient).hit(1, DAY_SECONDS);
-    if (!limit.allowed) return;
+    const limit = await env.RATE_LIMITER.getByName(recipient).hit(ACKNOWLEDGEMENTS_PER_DAY, DAY_SECONDS);
+    if (!limit.allowed) {
+      log("skipped", { ...context, reason: "acknowledgement_limit" });
+      return;
+    }
     const key = `acknowledgement/${enquiry.submissionId}`;
     const delivery = await sendEmail(acknowledgementEmail(enquiry), key, config);
     if (!delivery.accepted) {

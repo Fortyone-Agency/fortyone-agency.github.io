@@ -90,7 +90,7 @@ is the record: if Slack fails, the enquiry is unaffected and the Worker logs a
 reason starting with `slack_`. Deleting an enquiry means deleting it in both places.
 
 The visitor also gets a short thank-you email in the language of the page
-they used, at most once a day per address. Its copy is in `worker/emails.mjs`. If
+they used, at most three times a day per address. Its copy is in `worker/emails.mjs`. If
 it fails, the enquiry is unaffected. Replies to it go to `CONTACT_FROM`, so keep
 that an address someone reads.
 
