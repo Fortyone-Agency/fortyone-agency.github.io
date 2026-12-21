@@ -11,7 +11,7 @@
  * The template carries the Japanese copy inline plus a `translations`
  * object. For each locale we swap every [data-i18n] node's text, set the
  * document language, title, meta description, canonical and hreflang tags,
- * point every [data-contact-link] at the enquiry form, and rewrite the
+ * point every [data-contact-link] at the contact page, and rewrite the
  * language switcher into plain links.
  *
  * Run: node build.js
@@ -26,24 +26,11 @@ const ORIGIN = "https://www.fortyoneagency.com";
 const ROOT = __dirname;
 const OUT = process.env.OUT_DIR || path.join(ROOT, "dist");
 
-/**
- * Where every contact link goes: "google-forms" or "contact-page". This one
- * setting switches the links, their wording and the privacy policy together.
- */
-const CONTACT_FLOW = process.env.CONTACT_FLOW || "contact-page";
-
-/** Turnstile's public site key. Without it the contact page isn't built. */
-const TURNSTILE_SITE_KEY = process.env.TURNSTILE_SITE_KEY ?? "0x4AAAAAAG583iYiuC_dJXm7";
+/** Turnstile's public site key. */
+const TURNSTILE_SITE_KEY = process.env.TURNSTILE_SITE_KEY || "0x4AAAAAAG583iYiuC_dJXm7";
 
 /** Optional https:// calendar link, shown after an enquiry is sent. */
 const BOOKING_URL = process.env.BOOKING_URL || "";
-
-/** The Google Form: its short link, and the full URL that accepts prefills. */
-const FORM_LINK = "https://forms.gle/3dkUV9m5ZY8dhi1JA";
-const FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSdWps0nMhsrU7Iv-veiC6KOgdT6x6uVIuir7LO125xMHnbQ2A/viewform";
-/** The form's "Message / お問い合わせ内容" field. */
-const FORM_MESSAGE_FIELD = "entry.1166293520";
 
 /** Files and folders copied into dist/ unchanged. */
 const STATIC = [
@@ -65,7 +52,7 @@ const STATIC = [
 const PAGES = [
   { template: "template.html", dir: "" },
   { template: "privacy.template.html", dir: "privacy/" },
-  ...(TURNSTILE_SITE_KEY ? [{ contact: true, dir: "contact/" }] : []),
+  { contact: true, dir: "contact/" },
   ...SERVICES.map((service) => ({ service, dir: `${service.slug}/` })),
 ];
 
@@ -89,12 +76,6 @@ function target(page, locale) {
 }
 
 function checkSettings() {
-  if (!["google-forms", "contact-page"].includes(CONTACT_FLOW)) {
-    throw new Error(`Unknown CONTACT_FLOW: ${CONTACT_FLOW}`);
-  }
-  if (CONTACT_FLOW === "contact-page" && !TURNSTILE_SITE_KEY) {
-    throw new Error("CONTACT_FLOW is contact-page, but TURNSTILE_SITE_KEY is not set");
-  }
   if (BOOKING_URL && new URL(BOOKING_URL).protocol !== "https:") {
     throw new Error("BOOKING_URL must start with https://");
   }
@@ -249,41 +230,12 @@ function trackingTag(page, locale) {
   `;
 }
 
-/** Google Form URL with the service name already in the message field. */
-function serviceFormUrl(copy, locale) {
-  const label = locale === "ja" ? "ご相談のサービス：" : "Service: ";
-  const query = new URLSearchParams({
-    usp: "pp_url",
-    [FORM_MESSAGE_FIELD]: `${label}${copy.topic}\n\n`,
-  });
-  return `${FORM_URL}?${query}`.replace(/&/g, "&amp;");
-}
-
-const GOOGLE_FORMS_TEXT = {
-  ja: {
-    newTab: "（Googleフォームが新しいタブで開きます）",
-    note: "Googleフォームが新しいタブで開きます。",
-  },
-  en: {
-    newTab: " (opens Google Forms in a new tab)",
-    note: "The form opens in Google Forms in a new tab. ",
-  },
-};
-
-/** Point every <a data-contact-link> at the live enquiry form. */
-function applyContactLinks(html, page, locale, tgt) {
-  const google = CONTACT_FLOW === "google-forms";
-  const { service } = page;
-  const href = google
-    ? service
-      ? serviceFormUrl(service[locale], locale)
-      : FORM_LINK
-    : `${tgt.home}contact/${service ? `?service=${service.slug}` : ""}`;
-  const attrs = google ? ' target="_blank" rel="noopener noreferrer"' : "";
-  const suffix = google ? `<span class="sr-only">${GOOGLE_FORMS_TEXT[locale].newTab}</span>` : "";
+/** Point every <a data-contact-link> at the contact page, with the topic preselected. */
+function applyContactLinks(html, page, tgt) {
+  const query = page.service ? `?service=${page.service.slug}` : "";
   return html.replace(
-    /(<a\b[^>]*?\bhref=")contact\/("[^>]*\bdata-contact-link\b[^>]*)>([\s\S]*?)<\/a\s*>/g,
-    (_match, before, after, text) => `${before}${href}${after}${attrs}>${text.trim()}${suffix}</a>`
+    /(<a\b[^>]*?\bhref=")contact\/("[^>]*\bdata-contact-link\b)/g,
+    `$1${tgt.home}contact/${query}$2`
   );
 }
 
@@ -378,9 +330,6 @@ function build(page, locale, template, translations, tgt, topics) {
   let dict = translations[locale];
   let html = template;
 
-  if (CONTACT_FLOW === "contact-page") dict = { ...dict, ...dict.contactPageOverrides };
-  else dict = { ...dict, contactNote: GOOGLE_FORMS_TEXT[locale].note + dict.contactNote };
-
   // Service pages keep the home page's shell and swap in their own <main>.
   if (page.service) {
     const copy = page.service[locale];
@@ -396,7 +345,7 @@ function build(page, locale, template, translations, tgt, topics) {
   }
 
   html = applyText(html, dict);
-  html = applyContactLinks(html, page, locale, tgt);
+  html = applyContactLinks(html, page, tgt);
   // {{year}} is stamped at build time so the copyright never goes stale.
   html = html.replace(/\{\{year\}\}/g, String(new Date().getFullYear()));
   html = applyAttrs(html, dict);
@@ -458,30 +407,11 @@ function build(page, locale, template, translations, tgt, topics) {
   if (page.contact) {
     const script = `    <script type="module" src="${tgt.prefix}contact/form.mjs"></script>\n`;
     html = html.replace("  </body>", () => `${script}  </body>`);
-    // Until the links point here, only people testing it should find it.
-    if (CONTACT_FLOW !== "contact-page") {
-      const noindex = '    <meta name="robots" content="noindex" />\n';
-      html = html.replace("  </head>", () => `${noindex}  </head>`);
-    }
   }
 
   if (!page.dir) html = html.replace("  </head>", () => `${organizationTag()}  </head>`);
 
   return html;
-}
-
-/** List the contact page for search engines once the links point to it. */
-function addContactToSitemap() {
-  const file = path.join(OUT, "sitemap.xml");
-  const url = (l) => `${ORIGIN}/${LOCALES[l].root}contact/`;
-  const alternates = [["ja", url("ja")], ["en", url("en")], ["x-default", url("ja")]]
-    .map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}" />`)
-    .join("\n");
-  const entries = Object.keys(LOCALES)
-    .map((l) => `  <url>\n    <loc>${url(l)}</loc>\n${alternates}\n  </url>\n`)
-    .join("");
-  const sitemap = fs.readFileSync(file, "utf8");
-  fs.writeFileSync(file, sitemap.replace("</urlset>", () => `${entries}</urlset>`), "utf8");
 }
 
 async function main() {
@@ -493,7 +423,6 @@ async function main() {
   for (const entry of STATIC) {
     fs.cpSync(path.join(ROOT, entry), path.join(OUT, entry), { recursive: true });
   }
-  if (CONTACT_FLOW === "contact-page") addContactToSitemap();
 
   // The home template owns the shared translations dictionary.
   const home = fs.readFileSync(path.join(ROOT, PAGES[0].template), "utf8");
@@ -523,8 +452,7 @@ async function main() {
       console.log(`  ${locale} ${page.dir || "/"} -> ${path.relative(ROOT, tgt.out)}`);
     }
   }
-  if (!TURNSTILE_SITE_KEY) console.log("  contact page skipped: TURNSTILE_SITE_KEY is not set");
-  console.log(`done (contact links: ${CONTACT_FLOW})`);
+  console.log("done");
 }
 
 main().catch((error) => {

@@ -6,7 +6,6 @@
  * may break. Relative links resolve from /<slug>/ and /en/<slug>/.
  *
  * Page shape:
- *   topic       service name prefilled in the enquiry form's message field
  *   hero        name, title, lead, cta, evidence
  *   sections    rendered in order; `kind` selects the markup in build.js
  *               list | cards | rows
@@ -17,7 +16,6 @@ module.exports = [
   {
     slug: "security",
     ja: {
-      topic: "セキュリティ対応支援",
       title: "セキュリティの現状評価・回答・改善支援 | Fortyone Agency",
       description:
         "セキュリティの現状を評価し、大手企業から届くチェックシートの回答案と、優先順位をつけた改善案を作成します。チェックシートが届く前の準備にもご利用いただけます。",
@@ -69,7 +67,6 @@ module.exports = [
       },
     },
     en: {
-      topic: "Security assessment and reviews",
       title: "Security assessment and questionnaire support | Fortyone Agency",
       description:
         "We assess your current security, draft answers to enterprise customers’ questionnaires and recommend what to fix first. Useful before a questionnaire arrives, too.",
@@ -124,7 +121,6 @@ module.exports = [
   {
     slug: "fractional-cto",
     ja: {
-      topic: "技術顧問",
       title: "技術顧問（Fractional CTO・VPoE） | Fortyone Agency",
       description:
         "CTO採用までの技術判断や、開発組織の拡大を支援します。設計の見直し、採用の優先順位、チームの役割分担を、経営陣や開発チームと一緒に決めます。",
@@ -190,7 +186,6 @@ module.exports = [
       },
     },
     en: {
-      topic: "Fractional CTO and VPoE",
       title: "Fractional CTO and VP of Engineering | Fortyone Agency",
       description:
         "Get experienced engineering leadership while you hire or scale. We help founders and engineering teams review designs, prioritise hiring and define team roles.",
@@ -256,7 +251,6 @@ module.exports = [
   {
     slug: "engineering-assessment",
     ja: {
-      topic: "開発組織診断",
       title: "開発組織診断 | Fortyone Agency",
       description:
         "開発の遅れがどこで生まれているかを調べます。直近のリリースを企画から本番公開までたどり、ワークフロー図、調査結果、30日間の改善計画にまとめます。",
@@ -306,7 +300,6 @@ module.exports = [
       },
     },
     en: {
-      topic: "Engineering assessment",
       title: "Engineering assessment | Fortyone Agency",
       description:
         "Find out where engineering work gets stuck. We trace a recent release from planning to production and give you a workflow map, findings and a 30-day plan.",
@@ -359,7 +352,6 @@ module.exports = [
   {
     slug: "ai-development",
     ja: {
-      topic: "AI活用・開発支援",
       title: "AI活用・開発支援 | Fortyone Agency",
       description:
         "AIを開発現場やプロダクトに導入し、効果を検証します。対象を絞った試験導入で品質、コスト、応答時間を比較し、広げるかどうかの判断を支援します。",
@@ -418,7 +410,6 @@ module.exports = [
       },
     },
     en: {
-      topic: "AI adoption and product engineering",
       title: "AI adoption and product engineering | Fortyone Agency",
       description:
         "Test where AI improves your product or engineering workflow. We run a focused pilot, compare quality, cost and latency, and help you decide whether to expand.",

@@ -1,5 +1,5 @@
 /**
- * Serves the site at http://localhost:8790 with the contact page switched on.
+ * Serves the site at http://localhost:8790.
  * Emails are printed here instead of sent. The page loads Cloudflare's real
  * Turnstile script with a test key that always passes.
  */
@@ -15,11 +15,7 @@ const ORIGIN = `http://localhost:${PORT}`;
 execFileSync(process.execPath, ["build.js"], {
   cwd: path.dirname(import.meta.dirname),
   stdio: "inherit",
-  env: {
-    TURNSTILE_SITE_KEY: "1x00000000000000000000AA",
-    CONTACT_FLOW: "contact-page",
-    ...process.env,
-  },
+  env: { TURNSTILE_SITE_KEY: "1x00000000000000000000AA", ...process.env },
 });
 
 const worker = await startWorker({

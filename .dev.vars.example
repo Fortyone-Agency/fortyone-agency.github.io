@@ -20,6 +20,6 @@ TURNSTILE_HOSTNAMES=example.com
 RATE_LIMIT_ATTEMPTS=5
 RATE_LIMIT_WINDOW_SECONDS=600
 
-# The build reads three more public settings from the environment or build.js:
-# CONTACT_FLOW, TURNSTILE_SITE_KEY and BOOKING_URL. With the test secret above, build
+# The build reads two more public settings from the environment or build.js:
+# TURNSTILE_SITE_KEY and BOOKING_URL. With the test secret above, build
 # with TURNSTILE_SITE_KEY=1x00000000000000000000AA, the matching test site key.

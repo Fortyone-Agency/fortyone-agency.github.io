@@ -93,7 +93,7 @@
 
               <h2 data-i18n="privacyCollectHeading">1. 取得する情報</h2>
               <p data-i18n="privacyCollectBody">
-                当社は、お問い合わせフォームを通じてご入力いただいたお名前、メールアドレス、会社名、お問い合わせ内容などの情報を取得します。また、Google Analyticsを利用し、Cookie等を通じて閲覧ページ、ブラウザや端末に関する情報、参照元、おおよその地域などの利用情報を収集します。
+                当社は、お問い合わせフォームを通じてご入力いただいた会社名、お名前、メールアドレス、ご相談内容などの情報を取得します。送信時には、不正な送信を防ぐため、IPアドレスやブラウザに関する情報も利用します。また、Google Analyticsを利用し、Cookie等を通じて閲覧ページ、ブラウザや端末に関する情報、参照元、おおよその地域などの利用情報を収集します。
               </p>
 
               <h2 data-i18n="privacyUseHeading">2. 利用目的</h2>
@@ -108,12 +108,12 @@
 
               <h2 data-i18n="privacyExternalHeading">4. 外部サービスの利用</h2>
               <p data-i18n="privacyExternalBody">
-                お問い合わせにはGoogleフォームを利用しており、ご入力内容はGoogle LLCのサーバーに保存されます。また、当ウェブサイトはGoogle FontsおよびGoogle Analyticsを利用しており、サービスの提供とアクセス解析のために利用情報がGoogle LLCへ送信されます。これらのサービスにおける情報の取り扱いは、Google社のプライバシーポリシーに従います。
+                お問い合わせフォームに入力された内容は、Cloudflareのサーバーで処理したうえで、メール配信サービスのResendを通じて当社のメールボックス（Google Workspace）に届きます。メールは、Resendの東京リージョンを経由して送信されます。フォームへの不正な送信を防ぐため、Cloudflare Turnstileを利用しており、IPアドレスやブラウザに関する情報がCloudflareへ送信されます。また、当ウェブサイトはGoogle FontsおよびGoogle Analyticsを利用しており、サービスの提供とアクセス解析のために利用情報がGoogle LLCへ送信されます。これらのサービスにおける情報の取り扱いは、各社のプライバシーポリシーに従います。
               </p>
 
               <h2 data-i18n="privacyRetentionHeading">5. 保管期間</h2>
               <p data-i18n="privacyRetentionBody">
-                取得した情報は、利用目的の達成に必要な期間を超えて保管しません。不要となった情報は適切に削除します。
+                お問い合わせの内容とその後のやり取りは、当社のメールボックスに保管します。取得した情報は、利用目的の達成に必要な期間を超えて保管しません。不要となった情報は適切に削除します。
               </p>
 
               <h2 data-i18n="privacyRightsHeading">6. 開示・訂正・削除のご請求</h2>
@@ -126,7 +126,7 @@
                 本方針に関するお問い合わせは、お問い合わせフォームよりご連絡ください。
               </p>
 
-              <p class="legal-meta" data-i18n="privacyUpdated">最終更新日：2026年8月2日</p>
+              <p class="legal-meta" data-i18n="privacyUpdated">最終更新日：2026年12月21日</p>
             </div>
           </div>
         </section>
@@ -220,7 +220,7 @@
             "Fortyone Agency LLC（以下「当社」）は、お客様の個人情報の保護を重要な責務と考え、以下の方針に基づき適切に取り扱います。",
           privacyCollectHeading: "1. 取得する情報",
           privacyCollectBody:
-            "当社は、お問い合わせフォームを通じてご入力いただいたお名前、メールアドレス、会社名、お問い合わせ内容などの情報を取得します。また、Google Analyticsを利用し、Cookie等を通じて閲覧ページ、ブラウザや端末に関する情報、参照元、おおよその地域などの利用情報を収集します。",
+            "当社は、お問い合わせフォームを通じてご入力いただいた会社名、お名前、メールアドレス、ご相談内容などの情報を取得します。送信時には、不正な送信を防ぐため、IPアドレスやブラウザに関する情報も利用します。また、Google Analyticsを利用し、Cookie等を通じて閲覧ページ、ブラウザや端末に関する情報、参照元、おおよその地域などの利用情報を収集します。",
           privacyUseHeading: "2. 利用目的",
           privacyUseBody:
             "取得した情報は、お問い合わせへの回答、ご依頼内容の確認、サービス提供に関するご連絡、ならびに当ウェブサイトの利用状況の分析と改善のために利用します。",
@@ -229,27 +229,17 @@
             "法令に基づく場合を除き、ご本人の同意なく第三者に個人情報を提供または販売することはありません。",
           privacyExternalHeading: "4. 外部サービスの利用",
           privacyExternalBody:
-            "お問い合わせにはGoogleフォームを利用しており、ご入力内容はGoogle LLCのサーバーに保存されます。また、当ウェブサイトはGoogle FontsおよびGoogle Analyticsを利用しており、サービスの提供とアクセス解析のために利用情報がGoogle LLCへ送信されます。これらのサービスにおける情報の取り扱いは、Google社のプライバシーポリシーに従います。",
+            "お問い合わせフォームに入力された内容は、Cloudflareのサーバーで処理したうえで、メール配信サービスのResendを通じて当社のメールボックス（Google Workspace）に届きます。メールは、Resendの東京リージョンを経由して送信されます。フォームへの不正な送信を防ぐため、Cloudflare Turnstileを利用しており、IPアドレスやブラウザに関する情報がCloudflareへ送信されます。また、当ウェブサイトはGoogle FontsおよびGoogle Analyticsを利用しており、サービスの提供とアクセス解析のために利用情報がGoogle LLCへ送信されます。これらのサービスにおける情報の取り扱いは、各社のプライバシーポリシーに従います。",
           privacyRetentionHeading: "5. 保管期間",
           privacyRetentionBody:
-            "取得した情報は、利用目的の達成に必要な期間を超えて保管しません。不要となった情報は適切に削除します。",
+            "お問い合わせの内容とその後のやり取りは、当社のメールボックスに保管します。取得した情報は、利用目的の達成に必要な期間を超えて保管しません。不要となった情報は適切に削除します。",
           privacyRightsHeading: "6. 開示・訂正・削除のご請求",
           privacyRightsBody:
             "ご本人からの個人情報の開示、訂正、利用停止、削除のご請求に対しては、ご本人であることを確認のうえ、合理的な期間内に対応します。お問い合わせフォームよりご連絡ください。",
           privacyContactHeading: "7. お問い合わせ窓口",
           privacyContactBody:
             "本方針に関するお問い合わせは、お問い合わせフォームよりご連絡ください。",
-          privacyUpdated: "最終更新日：2026年8月2日",
-          // These replace the entries above once CONTACT_FLOW is "contact-page".
-          contactPageOverrides: {
-            privacyCollectBody:
-              "当社は、お問い合わせフォームを通じてご入力いただいた会社名、お名前、メールアドレス、ご相談内容などの情報を取得します。送信時には、不正な送信を防ぐため、IPアドレスやブラウザに関する情報も利用します。また、Google Analyticsを利用し、Cookie等を通じて閲覧ページ、ブラウザや端末に関する情報、参照元、おおよその地域などの利用情報を収集します。",
-            privacyExternalBody:
-              "お問い合わせフォームに入力された内容は、Cloudflareのサーバーで処理したうえで、メール配信サービスのResendを通じて当社のメールボックス（Google Workspace）に届きます。メールは、Resendの東京リージョンを経由して送信されます。フォームへの不正な送信を防ぐため、Cloudflare Turnstileを利用しており、IPアドレスやブラウザに関する情報がCloudflareへ送信されます。また、当ウェブサイトはGoogle FontsおよびGoogle Analyticsを利用しており、サービスの提供とアクセス解析のために利用情報がGoogle LLCへ送信されます。これらのサービスにおける情報の取り扱いは、各社のプライバシーポリシーに従います。",
-            privacyRetentionBody:
-              "お問い合わせの内容とその後のやり取りは、当社のメールボックスに保管します。取得した情報は、利用目的の達成に必要な期間を超えて保管しません。不要となった情報は適切に削除します。",
-            privacyUpdated: "最終更新日：2026年12月21日",
-          },
+          privacyUpdated: "最終更新日：2026年12月21日",
           footerAddress:
             "〒150-0043<br />東京都渋谷区道玄坂1丁目10番8号<br />渋谷道玄坂東急ビル2F−C",
           footerContactLink: "お問い合わせ",
@@ -280,7 +270,7 @@
             "Fortyone Agency LLC (\"we\") treats the protection of personal information as a core responsibility and handles it according to the policy set out below.",
           privacyCollectHeading: "1. Information we collect",
           privacyCollectBody:
-            "We collect the name, email address, company name, and enquiry details you provide through our contact form. We also use Google Analytics, which uses cookies and similar technologies to collect usage data such as pages viewed, browser and device information, referral source, and approximate location.",
+            "We collect the company name, name, email address and enquiry details you provide through our contact form. When you submit it, we also use your IP address and browser information to prevent abuse. We also use Google Analytics, which uses cookies and similar technologies to collect usage data such as pages viewed, browser and device information, referral source, and approximate location.",
           privacyUseHeading: "2. How we use it",
           privacyUseBody:
             "We use the information to respond to your enquiry, clarify what you are asking for, communicate about the provision of our services, and analyse and improve how this website is used.",
@@ -289,26 +279,17 @@
             "We do not sell or disclose personal information to third parties without your consent, except where required by law.",
           privacyExternalHeading: "4. External services",
           privacyExternalBody:
-            "Our contact form is provided by Google Forms, so submissions are stored on servers operated by Google LLC. This website also uses Google Fonts and Google Analytics, which send usage data to Google LLC to provide their services and measure website traffic. Information handled by these services is subject to Google's own privacy policy.",
+            "What you enter in our contact form is processed on Cloudflare’s servers and delivered to our mailbox (Google Workspace) through Resend, an email delivery service. Emails are sent through Resend’s Tokyo region. To prevent abuse, the form uses Cloudflare Turnstile, which sends your IP address and browser information to Cloudflare. This website also uses Google Fonts and Google Analytics, which send usage data to Google LLC to provide their services and measure website traffic. Information handled by these services is subject to each company’s own privacy policy.",
           privacyRetentionHeading: "5. Retention",
           privacyRetentionBody:
-            "We keep information no longer than necessary to fulfil the purposes above, and delete it appropriately once it is no longer needed.",
+            "We keep your enquiry and any correspondence that follows in our mailbox. We keep information no longer than necessary to fulfil the purposes above, and delete it appropriately once it is no longer needed.",
           privacyRightsHeading: "6. Access, correction and deletion",
           privacyRightsBody:
             "If you ask us to disclose, correct, suspend the use of, or delete your personal information, we will verify your identity and respond within a reasonable period. Please get in touch via the contact form.",
           privacyContactHeading: "7. Contact",
           privacyContactBody:
             "For any questions about this policy, please get in touch via the contact form.",
-          privacyUpdated: "Last updated: 2 August 2026",
-          contactPageOverrides: {
-            privacyCollectBody:
-              "We collect the company name, name, email address and enquiry details you provide through our contact form. When you submit it, we also use your IP address and browser information to prevent abuse. We also use Google Analytics, which uses cookies and similar technologies to collect usage data such as pages viewed, browser and device information, referral source, and approximate location.",
-            privacyExternalBody:
-              "What you enter in our contact form is processed on Cloudflare’s servers and delivered to our mailbox (Google Workspace) through Resend, an email delivery service. Emails are sent through Resend’s Tokyo region. To prevent abuse, the form uses Cloudflare Turnstile, which sends your IP address and browser information to Cloudflare. This website also uses Google Fonts and Google Analytics, which send usage data to Google LLC to provide their services and measure website traffic. Information handled by these services is subject to each company’s own privacy policy.",
-            privacyRetentionBody:
-              "We keep your enquiry and any correspondence that follows in our mailbox. We keep information no longer than necessary to fulfil the purposes above, and delete it appropriately once it is no longer needed.",
-            privacyUpdated: "Last updated: 21 December 2026",
-          },
+          privacyUpdated: "Last updated: 21 December 2026",
           footerAddress:
             "Shibuya Dogenzaka Tokyu Building 2F-C<br />Dogenzaka 1-10-8<br />Shibuya-ku, Tokyo 150-0043<br />Japan",
           footerContactLink: "Contact Us",

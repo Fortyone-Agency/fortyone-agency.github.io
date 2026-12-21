@@ -66,16 +66,9 @@ asset must be added to `STATIC` in `build.js`, or it won't be deployed.
 
 ## Enquiry form
 
-Two flows exist, and `CONTACT_FLOW` in `build.js` picks the live one:
-
-- `google-forms`: every contact link opens the Google Form.
-- `contact-page`: every contact link opens `/contact/` or `/en/contact/`. Links on
-  a service page add `?service=<slug>`, which preselects the topic.
-
-The setting also switches the wording around the links, the privacy policy
-(`contactPageOverrides` in `privacy.template.html`), the sitemap entries and
-whether search engines may index the contact page. In templates, write a contact
-link as `<a href="contact/" data-contact-link>`; the build fills in the rest.
+Every contact link opens `/contact/` or `/en/contact/`. Links on a service page add
+`?service=<slug>`, which preselects the topic. In templates, write a contact link
+as `<a href="contact/" data-contact-link>`; the build fills in the rest.
 
 | Path                 | What it does                                              |
 | -------------------- | --------------------------------------------------------- |
@@ -112,7 +105,6 @@ this site, and this repository is public.
 | `TURNSTILE_HOSTNAMES`       | `wrangler.jsonc` | Hostnames Turnstile may report                     |
 | `RATE_LIMIT_ATTEMPTS`       | `wrangler.jsonc` | Attempts per source in each window                 |
 | `RATE_LIMIT_WINDOW_SECONDS` | `wrangler.jsonc` | Length of that window                              |
-| `CONTACT_FLOW`              | `build.js`       | The live flow, as above                            |
 | `TURNSTILE_SITE_KEY`        | `build.js`       | The widget's public site key                       |
 | `BOOKING_URL`               | `build.js`       | Optional `https://` calendar link                  |
 
@@ -121,23 +113,6 @@ To set the secrets, open the Worker in the Cloudflare dashboard, then **Settings
 `npx wrangler login` once, then `npx wrangler secret put RESEND_API_KEY` and so on.
 Deploys keep them. If one is missing, the form shows an error and the Worker's
 logs name it.
-
-### Going live
-
-1. In Resend, verify the sending domain. In Turnstile, add
-   `www.fortyoneagency.com` to the widget's hostnames.
-2. Check `TURNSTILE_SITE_KEY` in `build.js` and deploy. Leave `CONTACT_FLOW` alone.
-   The contact page is now online but unlinked. Cloudflare only accepts secrets
-   once the Worker has code, so this deploy comes first.
-3. Set the two secrets.
-4. Send a test from `/contact/` and `/en/contact/`. Check that it arrives, that
-   replying goes to the address you entered, and that it isn't in spam.
-5. Review the new privacy wording and set its "last updated" date.
-6. Change `CONTACT_FLOW` to `contact-page` and deploy.
-
-**To roll back**, set `CONTACT_FLOW` to `google-forms` and deploy. Keep the Google
-Form open until you no longer need this. Don't roll back by deleting the Worker's
-code, because `wrangler.jsonc` also declares its Durable Objects.
 
 ### Checking deliveries
 
