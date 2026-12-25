@@ -595,6 +595,45 @@
         color: var(--muted);
       }
 
+      /* ---- Sonamori ---------------------------------------------------- */
+      .product-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: var(--space-16);
+        align-items: center;
+        padding: var(--space-12) var(--space-16) var(--space-12) var(--space-12);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .product-panel h2 {
+        font-size: var(--text-3xl);
+        line-height: var(--leading-snug);
+      }
+
+      .product-panel p {
+        margin: var(--space-4) 0 0;
+        max-width: 60ch;
+        color: var(--muted);
+      }
+
+      .product-panel .product-release {
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .product-panel .button {
+        margin-top: var(--space-6);
+      }
+
+      .product-mark {
+        display: block;
+        width: 8rem;
+        height: auto;
+      }
+
       .profile {
         border: 1px solid var(--line);
         border-radius: var(--radius);
@@ -1066,6 +1105,11 @@
           padding: var(--space-10);
         }
 
+        .product-panel {
+          gap: var(--space-10);
+          padding: var(--space-10);
+        }
+
         .cta-actions {
           justify-content: flex-start;
         }
@@ -1086,6 +1130,17 @@
           white-space: normal;
           text-align: center;
           text-wrap: balance;
+        }
+
+        .product-panel {
+          grid-template-columns: 1fr;
+          gap: var(--space-6);
+          padding: var(--space-6);
+        }
+
+        .product-mark {
+          order: -1;
+          width: 3.5rem;
         }
 
         .nav {
@@ -1372,6 +1427,31 @@
           </div>
         </section>
 
+        <section id="sonamori">
+          <div class="container">
+            <div class="product-panel">
+              <div>
+                <div class="section-kicker" data-i18n="productKicker">自社プロダクト</div>
+                <h2 data-i18n="productTitle">中小企業向け<wbr />セキュリティSaaS<wbr />「Sonamori」</h2>
+                <p data-i18n="productBody">Sonamori（ソナモリ）は、使っているクラウドサービスに合わせて、今やるべきセキュリティ対策と確認方法を案内します。確認結果を記録しておけば、取引先から届くセキュリティチェックシートへの回答にも活用できます。</p>
+                <p class="product-release" data-i18n="productRelease">2027年2月の公開に向けて開発中です。</p>
+                <a
+                  class="button button-secondary"
+                  href="https://www.sonamori.com/"
+                  data-i18n-attr="href"
+                  data-i18n-key="appSonamoriHref"
+                  data-i18n="productLink"
+                  >製品サイトを見る</a
+                >
+              </div>
+              <svg class="product-mark" viewBox="0 0 34 34" aria-hidden="true">
+                <path fill="#15365d" d="M34 0H12.5a12.5 12.5 0 0 0 0 25h9a3.5 3.5 0 0 0 0-7h-9a5.5 5.5 0 0 1 0-11H34z" />
+                <path fill="#1769e0" d="M0 34h21.5a12.5 12.5 0 0 0 0-25h-9a3.5 3.5 0 0 0 0 7h9a5.5 5.5 0 0 1 0 11H0z" />
+              </svg>
+            </div>
+          </div>
+        </section>
+
         <section id="company">
           <div class="container">
             <div class="section-head">
@@ -1498,6 +1578,12 @@
               <nav class="footer-links" aria-labelledby="footer-apps-label">
                 <span id="footer-apps-label" class="footer-heading" data-i18n="footerAppsLabel">自社アプリ</span>
                 <a
+                  href="https://www.sonamori.com/"
+                  data-i18n-attr="href"
+                  data-i18n-key="appSonamoriHref"
+                  >Sonamori</a
+                >
+                <a
                   href="https://ranita-ai.fortyoneagency.com/ja/"
                   data-i18n-attr="href"
                   data-i18n-key="appRanitaHref"
@@ -1590,6 +1676,11 @@
           caseSixMeta: "比較レビュー ・ モバイルコマース",
           caseSixBody:
             "比較レビューサービス向けのReact Native製ECアプリについて、設計から開発までをリードし、リリースまで導きました。",
+          productKicker: "自社プロダクト",
+          productTitle: "中小企業向け<wbr />セキュリティSaaS<wbr />「Sonamori」",
+          productBody: "Sonamori（ソナモリ）は、使っているクラウドサービスに合わせて、今やるべきセキュリティ対策と確認方法を案内します。確認結果を記録しておけば、取引先から届くセキュリティチェックシートへの回答にも活用できます。",
+          productRelease: "2027年2月の公開に向けて開発中です。",
+          productLink: "製品サイトを見る",
           profileNameLabel: "会社名",
           profileName: "Ｆｏｒｔｙｏｎｅ　Ａｇｅｎｃｙ合同会社（フォーティーワン　エージェンシー）",
           profileCeoLabel: "代表",
@@ -1624,6 +1715,7 @@
           footerContactLink: "お問い合わせ",
           footerPrivacyLink: "プライバシーポリシー",
           footerNavLabel: "フッターナビゲーション",
+          appSonamoriHref: "https://www.sonamori.com/",
           appRanitaHref: "https://ranita-ai.fortyoneagency.com/ja/",
           appTimesHref: "https://times.fortyoneagency.com/ja/",
           appHushLensHref: "https://hush-lens.fortyoneagency.com/ja/",
@@ -1705,6 +1797,11 @@
           caseSixMeta: "Consumer review platform · Mobile commerce",
           caseSixBody:
             "Led design and development of a React Native e-commerce app for a consumer review platform, from concept through to a shipped product.",
+          productKicker: "Our product",
+          productTitle: "Sonamori, security SaaS for small businesses in Japan",
+          productBody: "Sonamori will show you which security checks matter for the cloud services you use, and how to carry them out. You will be able to record the results and reuse them when a customer sends you a security questionnaire.",
+          productRelease: "In development, with launch planned for February 2027.",
+          productLink: "Visit the Sonamori website",
           profileNameLabel: "Company",
           profileName: "Fortyone Agency LLC",
           profileCeoLabel: "CEO",
@@ -1745,6 +1842,7 @@
             "Contact Us",
           footerPrivacyLink: "Privacy Policy",
           footerNavLabel: "Footer navigation",
+          appSonamoriHref: "https://www.sonamori.com/en/",
           appRanitaHref: "https://ranita-ai.fortyoneagency.com/",
           appTimesHref: "https://times.fortyoneagency.com/",
           appHushLensHref: "https://hush-lens.fortyoneagency.com/",
